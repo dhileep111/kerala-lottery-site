@@ -7,8 +7,8 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-11-29T09:50:52.715043Z",
-    "summary": "Result for Samrudhi SM-83. 6/10 tiers updated.",
+    "lastUpdated": "2026-11-29T09:55:37.777761Z",
+    "summary": "Result for Samrudhi SM-83. 8/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
@@ -51,7 +51,10 @@
         "tier": "3rd Prize",
         "amount": "₹5,00,000",
         "numbers": [
-          "MA 934309"
+          {
+            "ticket": "MA 934309",
+            "district": "Pathanamthitta"
+          }
         ]
       },
       {
@@ -94,12 +97,56 @@
       {
         "tier": "6th Prize",
         "amount": "₹1,000",
-        "numbers": []
+        "numbers": [
+          "0127",
+          "0239",
+          "0498",
+          "1340",
+          "1454",
+          "2011",
+          "2322",
+          "2692",
+          "2715",
+          "3020",
+          "3301",
+          "4054",
+          "4893",
+          "5253",
+          "5538",
+          "6194",
+          "6422",
+          "6691",
+          "6935",
+          "7548",
+          "8077",
+          "9096",
+          "9251",
+          "9519",
+          "9554"
+        ]
       },
       {
         "tier": "7th Prize",
         "amount": "₹500",
-        "numbers": []
+        "numbers": [
+          "7346",
+          "8759",
+          "6901",
+          "8661",
+          "9468",
+          "8391",
+          "4800",
+          "8585",
+          "0119",
+          "4739",
+          "2170",
+          "6689",
+          "4782",
+          "6388",
+          "0051",
+          "5499",
+          "4160"
+        ]
       },
       {
         "tier": "8th Prize",
