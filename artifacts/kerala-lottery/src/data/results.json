@@ -1,5 +1,105 @@
 [
   {
+    "lotterySlug": "samrudhi",
+    "drawCode": "SM-83",
+    "drawDate": "2026-11-29",
+    "displayDate": "November 29, 2026",
+    "status": "live",
+    "sourceName": "ET auto scraper",
+    "sourceUrl": "https://statelottery.kerala.gov.in/",
+    "lastUpdated": "2026-11-29T09:45:48.152248Z",
+    "summary": "Result for Samrudhi SM-83. 5/10 tiers updated.",
+    "prizes": [
+      {
+        "tier": "1st Prize",
+        "amount": "₹1,00,00,000",
+        "numbers": [
+          "MD 870197"
+        ]
+      },
+      {
+        "tier": "Consolation Prize",
+        "amount": "₹5,000",
+        "numbers": [
+          "MA 870197",
+          "MB 870197",
+          "MC 870197",
+          "ME 870197",
+          "MF 870197",
+          "MG 870197",
+          "MH 870197",
+          "MJ 870197",
+          "MK 870197",
+          "ML 870197",
+          "MM 870197"
+        ]
+      },
+      {
+        "tier": "2nd Prize",
+        "amount": "₹25,00,000",
+        "numbers": [
+          "ML 953548"
+        ]
+      },
+      {
+        "tier": "3rd Prize",
+        "amount": "₹5,00,000",
+        "numbers": [
+          "MA 934309"
+        ]
+      },
+      {
+        "tier": "4th Prize",
+        "amount": "₹5,000",
+        "numbers": [
+          "8019",
+          "7891",
+          "2187",
+          "0628",
+          "4843",
+          "0535",
+          "3882",
+          "1041",
+          "6954",
+          "1091",
+          "9609",
+          "5574",
+          "9473",
+          "4804",
+          "6510",
+          "9035",
+          "4539",
+          "9270"
+        ]
+      },
+      {
+        "tier": "5th Prize",
+        "amount": "₹2,000",
+        "numbers": []
+      },
+      {
+        "tier": "6th Prize",
+        "amount": "₹1,000",
+        "numbers": []
+      },
+      {
+        "tier": "7th Prize",
+        "amount": "₹500",
+        "numbers": []
+      },
+      {
+        "tier": "8th Prize",
+        "amount": "₹200",
+        "numbers": []
+      },
+      {
+        "tier": "9th Prize",
+        "amount": "₹100",
+        "numbers": []
+      }
+    ]
+  },
+  {
     "lotterySlug": "bumper",
     "drawCode": "BR-112",
     "drawDate": "2026-11-28",
