@@ -7,14 +7,17 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-11-29T09:45:48.152248Z",
-    "summary": "Result for Samrudhi SM-83. 5/10 tiers updated.",
+    "lastUpdated": "2026-11-29T09:50:52.715043Z",
+    "summary": "Result for Samrudhi SM-83. 6/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
         "amount": "₹1,00,00,000",
         "numbers": [
-          "MD 870197"
+          {
+            "ticket": "MD 870197",
+            "district": "Thrissur"
+          }
         ]
       },
       {
@@ -38,7 +41,10 @@
         "tier": "2nd Prize",
         "amount": "₹25,00,000",
         "numbers": [
-          "ML 953548"
+          {
+            "ticket": "ML 953548",
+            "district": "Malappuram"
+          }
         ]
       },
       {
@@ -52,30 +58,38 @@
         "tier": "4th Prize",
         "amount": "₹5,000",
         "numbers": [
-          "8019",
-          "7891",
-          "2187",
-          "0628",
-          "4843",
           "0535",
-          "3882",
+          "0628",
           "1041",
-          "6954",
           "1091",
-          "9609",
-          "5574",
-          "9473",
-          "4804",
-          "6510",
-          "9035",
+          "2187",
+          "3882",
           "4539",
-          "9270"
+          "4804",
+          "4843",
+          "5574",
+          "6510",
+          "6954",
+          "7519",
+          "7891",
+          "8019",
+          "9035",
+          "9270",
+          "9473",
+          "9609"
         ]
       },
       {
         "tier": "5th Prize",
         "amount": "₹2,000",
-        "numbers": []
+        "numbers": [
+          "1873",
+          "2257",
+          "2283",
+          "4152",
+          "6813",
+          "9921"
+        ]
       },
       {
         "tier": "6th Prize",
