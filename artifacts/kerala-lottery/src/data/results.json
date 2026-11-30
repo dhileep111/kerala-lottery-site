@@ -7,7 +7,7 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-11-30T09:40:56.095940Z",
+    "lastUpdated": "2026-11-30T09:45:55.296160Z",
     "summary": "Result for Bhagyathara BT-82. 5/10 tiers updated.",
     "prizes": [
       {
@@ -64,9 +64,12 @@
           "5610",
           "7475",
           "9172",
+          "0737",
           "3587",
           "5447",
-          "9867"
+          "9867",
+          "8809",
+          "7618"
         ]
       },
       {
