@@ -7,14 +7,17 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-11-30T09:50:52.454927Z",
+    "lastUpdated": "2026-11-30T09:55:38.179605Z",
     "summary": "Result for Bhagyathara BT-82. 6/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
         "amount": "₹1,00,00,000",
         "numbers": [
-          "BY 923487"
+          {
+            "ticket": "BY 923487",
+            "district": "Ernakulam"
+          }
         ]
       },
       {
@@ -38,14 +41,20 @@
         "tier": "2nd Prize",
         "amount": "₹30,00,000",
         "numbers": [
-          "BO 645569"
+          {
+            "ticket": "BO 645569",
+            "district": "Kannur"
+          }
         ]
       },
       {
         "tier": "3rd Prize",
         "amount": "₹5,00,000",
         "numbers": [
-          "BX 825721"
+          {
+            "ticket": "BX 825721",
+            "district": "Kollam"
+          }
         ]
       },
       {
