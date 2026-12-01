@@ -7,8 +7,8 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-01T09:40:48.868066Z",
-    "summary": "Result for Sthree Sakthi SS-548. 2/10 tiers updated.",
+    "lastUpdated": "2026-12-01T09:45:49.668826Z",
+    "summary": "Result for Sthree Sakthi SS-548. 5/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
@@ -37,17 +37,41 @@
       {
         "tier": "2nd Prize",
         "amount": "₹30,00,000",
-        "numbers": []
+        "numbers": [
+          "SL 661912"
+        ]
       },
       {
         "tier": "3rd Prize",
         "amount": "₹5,00,000",
-        "numbers": []
+        "numbers": [
+          "SA 757821"
+        ]
       },
       {
         "tier": "4th Prize",
         "amount": "₹5,000",
-        "numbers": []
+        "numbers": [
+          "0688",
+          "1546",
+          "1644",
+          "2645",
+          "3899",
+          "4280",
+          "4408",
+          "4808",
+          "5543",
+          "5546",
+          "5963",
+          "6070",
+          "6765",
+          "6930",
+          "7463",
+          "7672",
+          "9094",
+          "9471",
+          "9546"
+        ]
       },
       {
         "tier": "5th Prize",
