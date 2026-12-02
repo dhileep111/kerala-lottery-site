@@ -7,14 +7,17 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-02T09:45:54.062670Z",
+    "lastUpdated": "2026-12-02T09:50:57.762870Z",
     "summary": "Result for Dhanalekshmi DL-80. 6/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
         "amount": "₹1,00,00,000",
         "numbers": [
-          "DX 936197"
+          {
+            "ticket": "DX 936197",
+            "district": "Kollam"
+          }
         ]
       },
       {
@@ -38,14 +41,20 @@
         "tier": "2nd Prize",
         "amount": "₹30,00,000",
         "numbers": [
-          "DS 968421"
+          {
+            "ticket": "DS 968421",
+            "district": "Idukki"
+          }
         ]
       },
       {
         "tier": "3rd Prize",
         "amount": "₹5,00,000",
         "numbers": [
-          "DW 395494"
+          {
+            "ticket": "DW 395494",
+            "district": "Malappuram"
+          }
         ]
       },
       {
