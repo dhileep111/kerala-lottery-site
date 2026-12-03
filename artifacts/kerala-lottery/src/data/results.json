@@ -7,7 +7,7 @@
     "status": "verified",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-03T10:20:57.844054Z",
+    "lastUpdated": "2026-12-03T10:25:39.873494Z",
     "summary": "Result for Karunya Plus KN-652. 10/10 tiers updated.",
     "prizes": [
       {
@@ -382,7 +382,13 @@
           "3738",
           "8032",
           "7321",
-          "6436"
+          "6436",
+          "5465",
+          "4903",
+          "4264",
+          "2705",
+          "9898",
+          "1366"
         ]
       }
     ]
