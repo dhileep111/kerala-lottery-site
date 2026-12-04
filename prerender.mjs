@@ -898,7 +898,23 @@ function buildGuessingHowMadeHtml(lang) {
   return `<h2>${e(copy.title)}</h2><p>${e(body)}</p><p><strong>${e(copy.notice)}</strong></p>`;
 }
 
+// Match HomePage.tsx's visible home notice, H1 and subtitle. The prerender
+// script cannot import i18n.ts, so keep these copies in sync with that page.
+const LOCALIZED_HOME_INTRO = {
+  ta: {
+    h1: 'கேரளா லாட்டரி இன்றைய முடிவு',
+    subtitle: 'உங்கள் லாட்டரியைத் தேர்ந்தெடுக்கவும் — முடிவுகள் தினமும் மதியம் 3 மணிக்குப் புதுப்பிக்கப்படும்.',
+    notice: 'கேரளா லாட்டரி ரிசல்ட் (கேரளா ரிசல்ட்) தினமும் மதியம் 3 மணிக்கு இங்கே புதுப்பிக்கப்படும். உங்கள் லாட்டரியைத் தேர்ந்தெடுத்து இன்றைய முடிவைப் பாருங்கள்.',
+  },
+  ml: {
+    h1: 'കേരള ലോട്ടറി ഫലം ഇന്ന്',
+    subtitle: 'നിങ്ങളുടെ ലോട്ടറി തിരഞ്ഞെടുക്കുക — ഫലങ്ങൾ ദിവസവും ഉച്ചയ്ക്ക് 3 മണിക്ക് പുതുക്കുന്നു.',
+    notice: 'കേരള ലോട്ടറി ഫലങ്ങൾ ദിവസവും ഉച്ചയ്ക്ക് 3 മണിക്ക് ഇവിടെ പുതുക്കുന്നു. നിങ്ങളുടെ ലോട്ടറി തിരഞ്ഞെടുത്ത് ഇന്നത്തെ ഫലം കാണുക.',
+  },
+};
+
 function buildHomeContent(lang = 'en', { extras = false } = {}) {
+  const intro = LOCALIZED_HOME_INTRO[lang];
   const bumper = homeBumperToday();
   if (bumper) {
     const prefix = lang === 'en' ? '' : '/' + lang;
@@ -906,14 +922,21 @@ function buildHomeContent(lang = 'en', { extras = false } = {}) {
     const published = latest?.drawCode === bumper.code;
     const target = published ? drawHref(latest) : '/bumper';
     const label = buildHomeTitleDesc(lang).title;
+    if (intro) {
+      return `<main><p><a href="${ea(prefix + target)}">${e(bumper.name)} ${e(bumper.code)} · ${e(bumper.drawTime)} IST</a></p><h1>${e(intro.h1)}</h1><p>${e(intro.subtitle)}</p></main>`;
+    }
     return `<main><h1>${e(label)}</h1><p><a href="${ea(prefix + target)}">${e(bumper.name)} ${e(bumper.code)}</a> · ${e(bumper.drawTime)} IST</p>${extras && published ? buildHomeExtrasEn() : ''}</main>`;
   }
-  const taH1  = 'கேரளா லாட்டரி ரிசல்ட் டுடே — கேரளா ரிசல்ட் இன்று — Kerala Lottery Result Today';
+  if (intro) {
+    const holiday = todayHolidayName();
+    const holidayNotice = holiday && (lang === 'ta'
+      ? `<p>🎉 <strong>இன்று ${e(holiday)}</strong> — இன்று லாட்டரி டிராவ் இல்லை. நாளை வழக்கம் போல் தொடரும்.</p>`
+      : `<p><strong>${e(holiday)} — ഇന്ന് കേരള ലോട്ടറി ഡ്രോ ഇല്ല, അതിനാൽ പുതിയ ഫലവുമില്ല. നാളെ പതിവുപോലെ തുടരും.</strong></p>`);
+    return `<main>${holidayNotice || ''}<p>${e(intro.notice)}</p><h1>${e(intro.h1)}</h1><p>${e(intro.subtitle)}</p></main>`;
+  }
   const enH1  = 'Kerala Lottery Result Today';
-  const taLead = 'இன்று மதியம் 3:00 மணி கேரளா லாட்டரி ரிசல்ட் இங்கே புதுப்பிக்கப்படும். ';
-  const taTail = ' கேரளா ரிசல்ட், Innathe lottari result, kulukkal mudivugal — all here the moment each draw is announced.';
   const enTail = ' Innathe lottari result, kulukkal mudivugal — all here the moment each draw is announced.';
-  return `<main><h1>${lang === 'ta' ? taH1 : enH1}</h1>${holidayNoticeHtml()}<p>${lang === 'ta' ? taLead : ''}Kerala Lottery results published daily at 3:00 PM IST — Karunya (KR), Sthree Sakthi (SS), Dhanalekshmi (DL), Bhagyathara (BT), Karunya Plus (KN), Suvarna Keralam (SK) and Samrudhi (SM).${lang === 'ta' ? taTail : enTail}</p>${extras && lang === 'en' ? buildHomeExtrasEn() : ''}</main>`;
+  return `<main><h1>${enH1}</h1>${holidayNoticeHtml()}<p>Kerala Lottery results published daily at 3:00 PM IST — Karunya (KR), Sthree Sakthi (SS), Dhanalekshmi (DL), Bhagyathara (BT), Karunya Plus (KN), Suvarna Keralam (SK) and Samrudhi (SM).${enTail}</p>${extras && lang === 'en' ? buildHomeExtrasEn() : ''}</main>`;
 }
 
 // Same skip rule as archiveRoutePairs: a pending draw with no prize data gets no page.
