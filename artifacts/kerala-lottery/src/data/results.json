@@ -7,14 +7,17 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-04T09:45:50.029961Z",
-    "summary": "Result for Suvarna Keralam SK-80. 6/10 tiers updated.",
+    "lastUpdated": "2026-12-04T09:50:47.273135Z",
+    "summary": "Result for Suvarna Keralam SK-80. 7/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
         "amount": "₹1,00,00,000",
         "numbers": [
-          "RN 210865"
+          {
+            "ticket": "RN 210865",
+            "district": "Palakkad"
+          }
         ]
       },
       {
@@ -37,14 +40,20 @@
         "tier": "2nd Prize",
         "amount": "₹30,00,000",
         "numbers": [
-          "RW 849104"
+          {
+            "ticket": "RW 849104",
+            "district": "Malappuram"
+          }
         ]
       },
       {
         "tier": "3rd Prize",
         "amount": "₹5,00,000",
         "numbers": [
-          "RX 716390"
+          {
+            "ticket": "RX 716390",
+            "district": "Pathanamthitta"
+          }
         ]
       },
       {
@@ -87,7 +96,14 @@
       {
         "tier": "6th Prize",
         "amount": "₹1,000",
-        "numbers": []
+        "numbers": [
+          "5822",
+          "8643",
+          "4008",
+          "8771",
+          "5531",
+          "5516"
+        ]
       },
       {
         "tier": "7th Prize",
