@@ -1,5 +1,105 @@
 [
   {
+    "lotterySlug": "karunya",
+    "drawCode": "KR-778",
+    "drawDate": "2026-12-05",
+    "displayDate": "December 05, 2026",
+    "status": "live",
+    "sourceName": "ET auto scraper",
+    "sourceUrl": "https://statelottery.kerala.gov.in/",
+    "lastUpdated": "2026-12-05T09:40:49.790487Z",
+    "summary": "Result for Karunya KR-778. 5/10 tiers updated.",
+    "prizes": [
+      {
+        "tier": "1st Prize",
+        "amount": "₹1,00,00,000",
+        "numbers": [
+          "KD 465734"
+        ]
+      },
+      {
+        "tier": "Consolation Prize",
+        "amount": "₹5,000",
+        "numbers": [
+          "KA 465734",
+          "KB 465734",
+          "KC 465734",
+          "KE 465734",
+          "KF 465734",
+          "KG 465734",
+          "KH 465734",
+          "KJ 465734",
+          "KK 465734",
+          "KL 465734",
+          "KM 465734"
+        ]
+      },
+      {
+        "tier": "2nd Prize",
+        "amount": "₹25,00,000",
+        "numbers": [
+          "KC 238965"
+        ]
+      },
+      {
+        "tier": "3rd Prize",
+        "amount": "₹10,00,000",
+        "numbers": [
+          "KB 634489"
+        ]
+      },
+      {
+        "tier": "4th Prize",
+        "amount": "₹5,000",
+        "numbers": [
+          "8707",
+          "7229",
+          "1838",
+          "7097",
+          "9747",
+          "2524",
+          "0365",
+          "3504",
+          "6476",
+          "2244",
+          "6037",
+          "4544",
+          "5306",
+          "7762",
+          "0417",
+          "3987",
+          "0248",
+          "2477"
+        ]
+      },
+      {
+        "tier": "5th Prize",
+        "amount": "₹2,000",
+        "numbers": []
+      },
+      {
+        "tier": "6th Prize",
+        "amount": "₹1,000",
+        "numbers": []
+      },
+      {
+        "tier": "7th Prize",
+        "amount": "₹500",
+        "numbers": []
+      },
+      {
+        "tier": "8th Prize",
+        "amount": "₹200",
+        "numbers": []
+      },
+      {
+        "tier": "9th Prize",
+        "amount": "₹100",
+        "numbers": []
+      }
+    ]
+  },
+  {
     "lotterySlug": "suvarna-keralam",
     "drawCode": "SK-80",
     "drawDate": "2026-12-04",
