@@ -7,8 +7,8 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-05T09:50:47.710836Z",
-    "summary": "Result for Karunya KR-778. 6/10 tiers updated.",
+    "lastUpdated": "2026-12-05T09:55:42.650378Z",
+    "summary": "Result for Karunya KR-778. 8/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
@@ -97,12 +97,57 @@
       {
         "tier": "6th Prize",
         "amount": "₹1,000",
-        "numbers": []
+        "numbers": [
+          "0200",
+          "0374",
+          "0722",
+          "1162",
+          "1328",
+          "1443",
+          "1661",
+          "2329",
+          "2408",
+          "2452",
+          "2520",
+          "2641",
+          "2995",
+          "3936",
+          "4932",
+          "5076",
+          "5107",
+          "6148",
+          "6304",
+          "7694",
+          "7980",
+          "8966",
+          "9448",
+          "9463",
+          "9519"
+        ]
       },
       {
         "tier": "7th Prize",
         "amount": "₹500",
-        "numbers": []
+        "numbers": [
+          "3912",
+          "2280",
+          "2553",
+          "0295",
+          "6015",
+          "2852",
+          "1046",
+          "0785",
+          "2969",
+          "7946",
+          "7133",
+          "6903",
+          "3838",
+          "5778",
+          "6433",
+          "5064",
+          "7064",
+          "2590"
+        ]
       },
       {
         "tier": "8th Prize",
