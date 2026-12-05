@@ -6,7 +6,7 @@ import { ResultTable } from '../components/ResultTable';
 import { ScheduleGrid } from '../components/ScheduleGrid';
 import { RecentResults } from '../components/RecentResults';
 import { ShareResultButton } from '../components/ShareResultButton';
-import { getLatestResult, getLottery, getResultWithLottery, lotteries, site, getTodayHoliday } from '../data';
+import { getLatestResult, getLatestResultWithFirstPrize, getLottery, getResultWithLottery, lotteries, site, getTodayHoliday } from '../data';
 import NextDrawCountdown from '../components/NextDrawCountdown';
 import { useLang, t, getLotteryName, withLang } from '../lib/i18n';
 import { getTodayLottery } from '../data';
@@ -87,16 +87,24 @@ function LotterySelector({ selected, onSelect }: { selected: string; onSelect: (
 
 export default function HomePage() {
   const lang = useLang();
-  const defaultLatest = getResultWithLottery();
+  const homeMl = lang === 'ml';
+  const homeLink = (path: string) => homeMl ? withLang(path, lang) : path;
+  const mlPublished = homeMl ? getLatestResultWithFirstPrize() : undefined;
+  const mlPublishedLottery = mlPublished && getLottery(mlPublished.lotterySlug);
+  const defaultLatest = mlPublished && mlPublishedLottery
+    ? { result: mlPublished, lottery: mlPublishedLottery }
+    : getResultWithLottery();
   const bumperToday = getTodayLottery().isBumper;
   const [selectedSlug, setSelectedSlug] = useState(bumperToday ? 'bumper' : defaultLatest?.lottery.slug ?? 'karunya');
 
   const latest = getLatestResult(selectedSlug);
-  const selectedResult = bumperToday && selectedSlug === 'bumper' && latest?.drawCode !== upcoming.code ? undefined : latest;
+  const selectedResult = bumperToday && selectedSlug === 'bumper' && latest?.drawCode !== upcoming.code
+    ? undefined : homeMl && mlPublished?.lotterySlug === selectedSlug ? mlPublished : latest;
   const bumperLink = <Link href={withLang('/bumper', lang)}>{upcoming.name} {upcoming.code} · {upcoming.drawTime} IST</Link>;
   const selectedLottery = getLottery(selectedSlug);
   const color           = getLotteryColor(selectedSlug);
   const todayHoliday    = getTodayHoliday();
+  const upcomingLottery = getUpcomingLottery();
 
   return (
     <main className="page">
@@ -123,7 +131,7 @@ export default function HomePage() {
               <h1>{t(lang, 'homeH1')}</h1>
               <p className="section__subtitle">{t(lang, 'homeSubtitle')}</p>
             </div>
-            <Link className="button" href="/check-ticket">{t(lang, 'checkTicket')}</Link>
+            <Link className="button" href={homeLink('/check-ticket')}>{t(lang, 'checkTicket')}</Link>
           </div>
 
           {/* Lottery selector pills */}
@@ -132,7 +140,7 @@ export default function HomePage() {
           {/* Selected lottery result */}
           {selectedLottery && selectedResult ? (
             <div className="selected-result-panel">
-              <ResultCard lottery={selectedLottery} result={selectedResult} />
+              <ResultCard lottery={selectedLottery} result={selectedResult} malayalamHome={homeMl} />
               <div style={{ height: 16 }} />
               <ResultTable result={selectedResult} />
               <ShareResultButton lottery={selectedLottery} result={selectedResult} />
@@ -141,11 +149,13 @@ export default function HomePage() {
             <div className="selected-result-panel">
               <div style={{ padding: '32px 24px', textAlign: 'center', color: '#6b7280' }}>
                 <div style={{ fontSize: 32, marginBottom: 8 }}>⏳</div>
-                {selectedLottery.isBumper ? bumperLink : <><strong>{getLotteryName(selectedLottery.slug, selectedLottery.name, lang)}</strong> {t(lang, 'homeDrawsEvery')} {selectedLottery.drawDay} {t(lang, 'homeAt')} {selectedLottery.drawTime}.</>}<br />
+                {selectedLottery.isBumper ? bumperLink : lang === 'ml'
+                  ? <><strong>{getLotteryName(selectedLottery.slug, selectedLottery.name, lang)}</strong> — {new Intl.DateTimeFormat('ml-IN', { weekday: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2023, 0, 1 + selectedLottery.drawDayIndex)))}, {t(lang, 'homeAfternoon')} {selectedLottery.drawTime.replace(' PM', '')}.</>
+                  : <><strong>{getLotteryName(selectedLottery.slug, selectedLottery.name, lang)}</strong> {t(lang, 'homeDrawsEvery')} {selectedLottery.drawDay} {t(lang, 'homeAt')} {selectedLottery.drawTime}.</>}<br />
                 {t(lang, 'homeNoResultYet')}
               </div>
               <div style={{ textAlign: 'center', paddingBottom: 24 }}>
-                <Link href={`/results/${selectedSlug}`} className="button">
+                <Link href={homeLink(`/results/${selectedSlug}`)} className="button">
                   {t(lang, 'homeViewPagePrefix')} {getLotteryName(selectedLottery.slug, selectedLottery.name, lang)} {t(lang, 'homeViewPageSuffix')}
                 </Link>
               </div>
@@ -154,36 +164,36 @@ export default function HomePage() {
 
           {/* Live countdown to the next daily 3 PM IST draw */}
           <div style={{ marginTop: 24 }}>
-            {getUpcomingLottery()?.isBumper ? bumperLink : <NextDrawCountdown lotteryName={getUpcomingLottery()?.name} />}
+            {upcomingLottery?.isBumper ? bumperLink : <NextDrawCountdown lotteryName={homeMl && upcomingLottery ? getLotteryName(upcomingLottery.slug, upcomingLottery.name, lang) : upcomingLottery?.name} />}
           </div>
         </section>
 
         <RecentResults />
 
         <section className="section">
-          <div className="section__header"><h2>{t(lang, 'homeWeeklySchedule')}</h2><Link href="/about">{t(lang, 'homeViewGuidelines')}</Link></div>
-          <ScheduleGrid />
+          <div className="section__header"><h2>{t(lang, 'homeWeeklySchedule')}</h2><Link href={homeLink('/about')}>{t(lang, 'homeViewGuidelines')}</Link></div>
+          <ScheduleGrid malayalamHome={homeMl} />
         </section>
 
         <section className="section">
           <h2 style={{ marginBottom: 20 }}>{t(lang, 'homeQuickLinks')}</h2>
           <div className="grid">
-            <Link className="quick-link-card" href="/check-ticket">
+            <Link className="quick-link-card" href={homeLink('/check-ticket')}>
               <span className="quick-link-card__icon">🎟️</span>
               <strong>{t(lang, 'checkTicket')}</strong>
               <p>{t(lang, 'homeCheckTicketDesc')}</p>
             </Link>
-            <Link className="quick-link-card" href="/claim-guide">
+            <Link className="quick-link-card" href={homeLink('/claim-guide')}>
               <span className="quick-link-card__icon">📋</span>
               <strong>{t(lang, 'homeHowToClaim')}</strong>
               <p>{t(lang, 'homeHowToClaimDesc')}</p>
             </Link>
-            <Link className="quick-link-card" href="/guessing-numbers">
+            <Link className="quick-link-card" href={homeLink('/guessing-numbers')}>
               <span className="quick-link-card__icon">🔢</span>
               <strong>{t(lang, 'guessingNumbers')}</strong>
               <p>{t(lang, 'homeGuessingDesc')}</p>
             </Link>
-            <Link className="quick-link-card" href="/faq">
+            <Link className="quick-link-card" href={homeLink('/faq')}>
               <span className="quick-link-card__icon">❓</span>
               <strong>{t(lang, 'faq')}</strong>
               <p>{t(lang, 'homeFaqDesc')}</p>

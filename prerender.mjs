@@ -923,7 +923,7 @@ function buildHomeContent(lang = 'en', { extras = false } = {}) {
     const target = published ? drawHref(latest) : '/bumper';
     const label = buildHomeTitleDesc(lang).title;
     if (intro) {
-      return `<main><p><a href="${ea(prefix + target)}">${e(bumper.name)} ${e(bumper.code)} · ${e(bumper.drawTime)} IST</a></p><h1>${e(intro.h1)}</h1><p>${e(intro.subtitle)}</p></main>`;
+      return `<main><p><a href="${ea(prefix + target)}">${e(bumper.name)} ${e(bumper.code)} · ${e(bumper.drawTime)} IST</a></p><h1>${e(intro.h1)}</h1><p>${e(intro.subtitle)}</p>${lang === 'ml' ? buildHomeExtrasMl() : ''}</main>`;
     }
     return `<main><h1>${e(label)}</h1><p><a href="${ea(prefix + target)}">${e(bumper.name)} ${e(bumper.code)}</a> · ${e(bumper.drawTime)} IST</p>${extras && published ? buildHomeExtrasEn() : ''}</main>`;
   }
@@ -932,7 +932,7 @@ function buildHomeContent(lang = 'en', { extras = false } = {}) {
     const holidayNotice = holiday && (lang === 'ta'
       ? `<p>🎉 <strong>இன்று ${e(holiday)}</strong> — இன்று லாட்டரி டிராவ் இல்லை. நாளை வழக்கம் போல் தொடரும்.</p>`
       : `<p><strong>${e(holiday)} — ഇന്ന് കേരള ലോട്ടറി ഡ്രോ ഇല്ല, അതിനാൽ പുതിയ ഫലവുമില്ല. നാളെ പതിവുപോലെ തുടരും.</strong></p>`);
-    return `<main>${holidayNotice || ''}<p>${e(intro.notice)}</p><h1>${e(intro.h1)}</h1><p>${e(intro.subtitle)}</p></main>`;
+    return `<main>${holidayNotice || ''}<p>${e(intro.notice)}</p><h1>${e(intro.h1)}</h1><p>${e(intro.subtitle)}</p>${lang === 'ml' ? buildHomeExtrasMl() : ''}</main>`;
   }
   const enH1  = 'Kerala Lottery Result Today';
   const enTail = ' Innathe lottari result, kulukkal mudivugal — all here the moment each draw is announced.';
@@ -995,6 +995,55 @@ function buildHomeExtrasEn() {
     <h2>Quick Links</h2>
     <ul>${quick}${nav}</ul>
   </section>`);
+  return parts.join('\n  ');
+}
+
+// Keep the Malayalam homepage useful in the initial HTML, using the same
+// draw list and route targets as HomePage, RecentResults and ScheduleGrid.
+function buildHomeExtrasMl() {
+  const date = r => new Intl.DateTimeFormat('ml-IN', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
+    .format(new Date(`${r.drawDate}T00:00:00Z`));
+  const mlRoute = path => `/ml${path}`;
+  const latest = getLatestHomeDraw();
+  const lottery = latest && getLottery(latest.lotterySlug);
+  const parts = [];
+  if (lottery) {
+    const first = latest.prizes.find(p => p.tier === '1st Prize');
+    const ticket = getTicket(first.numbers[0]);
+    parts.push(`<section>
+    <h2>ഏറ്റവും പുതിയ ഫലം: ${e(homeLotteryName('ml', lottery.slug))} ${e(latest.drawCode)}</h2>
+    <p>${e(date(latest))} · ഉച്ചയ്ക്ക് ${e(lottery.drawTime.replace(' PM', ''))}. ഒന്നാം സമ്മാനം ${e(first.amount || lottery.firstPrizeAmount)}: <strong>${e(ticket)}</strong>.</p>
+    <p><a href="${ea(mlRoute(drawHref(latest)))}">${e(homeLotteryName('ml', lottery.slug))} ${e(latest.drawCode)} — പൂർണ്ണ ഫലം</a> · <a href="${ea(mlRoute(`/results/${lottery.slug}`))}">${e(homeLotteryName('ml', lottery.slug))} ഫലങ്ങൾ</a></p>
+  </section>`);
+  }
+  const recent = results
+    .map(r => ({ r, l: getLottery(r.lotterySlug) }))
+    .filter(x => x.l)
+    .sort((a, b) => (b.r.drawDate || '').localeCompare(a.r.drawDate || '') || (b.r.lastUpdated || '').localeCompare(a.r.lastUpdated || ''))
+    .slice(0, 8);
+  const rows = recent.map(({ r, l }) => {
+    const ticket = getTicket(r.prizes?.find(p => p.tier.toLowerCase().includes('1st'))?.numbers?.[0]);
+    const code = hasDrawPage(r) ? `<a href="${ea(mlRoute(drawHref(r)))}">${e(r.drawCode)}</a>` : e(r.drawCode);
+    return `<tr><td>${e(date(r))}</td><td>${e(homeLotteryName('ml', l.slug))}</td><td>${code}</td><td>${e(ticket || 'ഫലം കാത്തിരിക്കുന്നു')}</td></tr>`;
+  }).join('');
+  parts.push(`<section>
+    <h2>സമീപകാല ഫലങ്ങൾ</h2>
+    <p>ഏറ്റവും പുതിയ എട്ട് നറുക്കെടുപ്പുകളിലെ ഒന്നാം സമ്മാന ടിക്കറ്റ് നമ്പറുകൾ.</p>
+    <table class="table"><thead><tr><th>തീയതി</th><th>ലോട്ടറി</th><th>ഡ്രോ</th><th>ഒന്നാം സമ്മാനം</th></tr></thead><tbody>${rows}</tbody></table>
+  </section>`);
+  const weekday = l => l.isBumper ? 'പ്രത്യേക ഡ്രോ' : new Intl.DateTimeFormat('ml-IN', { weekday: 'long', timeZone: 'UTC' })
+    .format(new Date(Date.UTC(2023, 0, 1 + l.drawDayIndex)));
+  const schedule = lotteries.map(l => `<li><a href="${ea(mlRoute(`/results/${l.slug}`))}">${e(homeLotteryName('ml', l.slug))}</a> (${e(l.code)}) — ${e(weekday(l))}, ഉച്ചയ്ക്ക് ${e(l.drawTime.replace(' PM', ''))}</li>`).join('');
+  parts.push(`<section><h2>ആഴ്ചയിലെ ലോട്ടറി ഷെഡ്യൂൾ</h2><ul>${schedule}</ul><p><a href="/ml/about">മാർഗ്ഗനിർദ്ദേശങ്ങൾ കാണുക</a></p></section>`);
+  const quick = [
+    ['/check-ticket', 'ടിക്കറ്റ് പരിശോധന', 'നിങ്ങളുടെ ടിക്കറ്റ് നമ്പർ വിജയിച്ചോ എന്ന് പരിശോധിക്കുക'],
+    ['/claim-guide', 'സമ്മാനം നേടുന്ന വിധം', 'സമ്മാനം നേടാനുള്ള ഘട്ടം ഘട്ടമായുള്ള ഗൈഡ്'],
+    ['/guessing-numbers', 'ഗസ്സിംഗ് നമ്പറുകൾ', 'ഇന്നത്തെ ഗസ്സിംഗ് നമ്പറുകൾ — വിനോദത്തിന് മാത്രം'],
+    ['/faq', 'പതിവ് ചോദ്യങ്ങൾ', 'ഫലങ്ങൾ, സമ്മാനങ്ങൾ, ക്ലെയിമുകൾ എന്നിവയെക്കുറിച്ചുള്ള പൊതു ചോദ്യങ്ങൾ'],
+    ['/yesterday-result', 'ഇന്നലെയുള്ള ഫലം', ''], ['/chart', 'ചാർട്ട്', ''],
+    ['/bumper', 'ബമ്പർ', ''], ['/schedule', 'ഷെഡ്യൂൾ', ''], ['/jackpot', 'ജാക്ക്‌പോട്ട്', ''],
+  ].map(([path, label, desc]) => `<li><a href="${ea(mlRoute(path))}">${e(label)}</a>${desc ? ` — ${e(desc)}` : ''}</li>`).join('');
+  parts.push(`<section><h2>വേഗ ലിങ്കുകൾ</h2><ul>${quick}</ul></section>`);
   return parts.join('\n  ');
 }
 

@@ -45,6 +45,12 @@ export function getLotteryName(slug: string, englishName: string, lang: Lang): s
   return LOTTERY_NAMES[lang]?.[slug] ?? englishName;
 }
 
+export function formatMalayalamDrawDate(isoDate: string, fallback: string): string {
+  const date = new Date(`${isoDate}T00:00:00Z`);
+  return Number.isNaN(date.getTime()) ? fallback
+    : new Intl.DateTimeFormat('ml-IN', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(date);
+}
+
 // UI-only strings — navigation, prize tier names, table headers, status
 // labels, common section headings. Lottery DATA (numbers, draw codes,
 // dates, ticket text) is never translated — it stays identical across
@@ -70,6 +76,8 @@ export type UIKey =
   | 'homeViewPageSuffix' | 'homeWeeklySchedule' | 'homeViewGuidelines'
   | 'homeQuickLinks' | 'homeCheckTicketDesc' | 'homeHowToClaim'
   | 'homeHowToClaimDesc' | 'homeGuessingDesc' | 'homeFaqDesc'
+  | 'homeLatestResult' | 'homeRecentResults' | 'homeRecentIntro' | 'homeVerifiedNote'
+  | 'homeLiveNote' | 'homeAfternoon'
   // ── SchedulePage ─────────────────────────────────────────────────
   | 'scheduleH1' | 'scheduleSubtitle' | 'scheduleWeeklyTable' | 'scheduleDay'
   | 'scheduleDrawTime' | 'scheduleFooterNote' | 'scheduleSpecialDraw'
@@ -212,6 +220,10 @@ export const translations: Record<Lang, Record<UIKey, string>> = {
     homeHowToClaim: 'How to Claim', homeHowToClaimDesc: 'Step-by-step guide to claiming your prize',
     homeGuessingDesc: "Today's guessing numbers — for entertainment only",
     homeFaqDesc: 'Common questions about results, prizes, and claims',
+    homeLatestResult: 'Latest Result', homeRecentResults: 'Recent Results',
+    homeRecentIntro: 'The latest eight draws with their first-prize ticket numbers.',
+    homeVerifiedNote: 'This result is marked verified. Still cross-check with the official Kerala Lottery publication before making a prize claim.',
+    homeLiveNote: 'Live results may change. Check the official result before claiming a prize.', homeAfternoon: 'at',
 
     scheduleH1: 'Kerala Lottery Weekly Schedule',
     scheduleSubtitle: "Every Kerala lottery draw day and time in one table — plan around today's and tomorrow's draws.",
@@ -445,6 +457,10 @@ export const translations: Record<Lang, Record<UIKey, string>> = {
     homeHowToClaim: 'பரிசு பெறும் வழிமுறை', homeHowToClaimDesc: 'பரிசு பெறுவதற்கான படிநிலை வழிகாட்டி',
     homeGuessingDesc: 'இன்றைய கணிப்பு எண்கள் — வெறும் பொழுதுபோக்கிற்காக மட்டும்',
     homeFaqDesc: 'முடிவுகள், பரிசுகள் மற்றும் கோரிக்கைகள் பற்றிய பொதுவான கேள்விகள்',
+    homeLatestResult: 'சமீபத்திய முடிவு', homeRecentResults: 'சமீபத்திய முடிவுகள்',
+    homeRecentIntro: 'சமீபத்திய எட்டு டிராக்களின் முதல் பரிசு டிக்கெட் எண்கள்.',
+    homeVerifiedNote: 'இந்த முடிவு சரிபார்க்கப்பட்டதாகக் குறிக்கப்பட்டுள்ளது. பரிசு பெறுவதற்கு முன் கேரள லாட்டரித் துறையின் அதிகாரப்பூர்வ முடிவைச் சரிபார்க்கவும்.',
+    homeLiveNote: 'நேரடி முடிவுகள் மாறலாம். பரிசு பெறுவதற்கு முன் அதிகாரப்பூர்வ முடிவைச் சரிபார்க்கவும்.', homeAfternoon: 'மதியம்',
 
     scheduleH1: 'கேரளா லாட்டரி வார அட்டவணை',
     scheduleSubtitle: 'ஒவ்வொரு கேரளா லாட்டரி டிராவ் நாளும் நேரமும் ஒரே அட்டவணையில்.',
@@ -678,6 +694,10 @@ export const translations: Record<Lang, Record<UIKey, string>> = {
     homeHowToClaim: 'സമ്മാനം നേടുന്ന വിധം', homeHowToClaimDesc: 'സമ്മാനം നേടാനുള്ള ഘട്ടം ഘട്ടമായുള്ള ഗൈഡ്',
     homeGuessingDesc: 'ഇന്നത്തെ ഗസ്സിംഗ് നമ്പറുകൾ — വിനോദത്തിന് മാത്രം',
     homeFaqDesc: 'ഫലങ്ങൾ, സമ്മാനങ്ങൾ, ക്ലെയിമുകൾ എന്നിവയെക്കുറിച്ചുള്ള പൊതു ചോദ്യങ്ങൾ',
+    homeLatestResult: 'ഏറ്റവും പുതിയ ഫലം', homeRecentResults: 'സമീപകാല ഫലങ്ങൾ',
+    homeRecentIntro: 'ഏറ്റവും പുതിയ എട്ട് നറുക്കെടുപ്പുകളിലെ ഒന്നാം സമ്മാന ടിക്കറ്റ് നമ്പറുകൾ.',
+    homeVerifiedNote: 'ഈ ഫലം സ്ഥിരീകരിച്ചതായി അടയാളപ്പെടുത്തിയിട്ടുണ്ട്. സമ്മാനം ആവശ്യപ്പെടുന്നതിന് മുമ്പ് കേരള സംസ്ഥാന ഭാഗ്യക്കുറി വകുപ്പിന്റെ ഔദ്യോഗിക ഫലം പരിശോധിക്കുക.',
+    homeLiveNote: 'തത്സമയ ഫലങ്ങൾ മാറാം. സമ്മാനം ആവശ്യപ്പെടുന്നതിന് മുമ്പ് ഔദ്യോഗിക ഫലം പരിശോധിക്കുക.', homeAfternoon: 'ഉച്ചയ്ക്ക്',
 
     scheduleH1: 'കേരള ലോട്ടറി ആഴ്ച ഷെഡ്യൂൾ',
     scheduleSubtitle: 'ഓരോ കേരള ലോട്ടറി ഡ്രോ ദിവസവും സമയവും ഒരു പട്ടികയിൽ.',
@@ -911,6 +931,10 @@ export const translations: Record<Lang, Record<UIKey, string>> = {
     homeHowToClaim: 'पुरस्कार कैसे प्राप्त करें', homeHowToClaimDesc: 'पुरस्कार पाने की चरण-दर-चरण गाइड',
     homeGuessingDesc: 'आज की अनुमान संख्या — केवल मनोरंजन के लिए',
     homeFaqDesc: 'परिणाम, पुरस्कार और दावों से जुड़े सामान्य प्रश्न',
+    homeLatestResult: 'ताज़ा परिणाम', homeRecentResults: 'हाल के परिणाम',
+    homeRecentIntro: 'हाल की आठ ड्रॉ के प्रथम पुरस्कार टिकट नंबर।',
+    homeVerifiedNote: 'यह परिणाम सत्यापित चिह्नित है। पुरस्कार का दावा करने से पहले केरल राज्य लॉटरी विभाग का आधिकारिक परिणाम जांचें।',
+    homeLiveNote: 'लाइव परिणाम बदल सकते हैं। पुरस्कार का दावा करने से पहले आधिकारिक परिणाम जांचें।', homeAfternoon: 'दोपहर',
 
     scheduleH1: 'केरल लॉटरी साप्ताहिक शेड्यूल',
     scheduleSubtitle: 'हर केरल लॉटरी ड्रॉ का दिन और समय एक ही टेबल में।',
@@ -1144,6 +1168,10 @@ export const translations: Record<Lang, Record<UIKey, string>> = {
     homeHowToClaim: 'ಬಹುಮಾನ ಪಡೆಯುವ ವಿಧಾನ', homeHowToClaimDesc: 'ಬಹುಮಾನ ಪಡೆಯುವ ಹಂತ ಹಂತದ ಗೈಡ್',
     homeGuessingDesc: 'ಇಂದಿನ ಅಂದಾಜು ಸಂಖ್ಯೆಗಳು — ಮನರಂಜನೆಗಾಗಿ ಮಾತ್ರ',
     homeFaqDesc: 'ಫಲಿತಾಂಶಗಳು, ಬಹುಮಾನಗಳು ಮತ್ತು ಕ್ಲೈಮ್‌ಗಳ ಬಗ್ಗೆ ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳು',
+    homeLatestResult: 'ಇತ್ತೀಚಿನ ಫಲಿತಾಂಶ', homeRecentResults: 'ಇತ್ತೀಚಿನ ಫಲಿತಾಂಶಗಳು',
+    homeRecentIntro: 'ಇತ್ತೀಚಿನ ಎಂಟು ಡ್ರಾಗಳ ಮೊದಲ ಬಹುಮಾನದ ಟಿಕೆಟ್ ಸಂಖ್ಯೆಗಳು.',
+    homeVerifiedNote: 'ಈ ಫಲಿತಾಂಶವನ್ನು ಪರಿಶೀಲಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ. ಬಹುಮಾನ ಪಡೆಯುವ ಮೊದಲು ಕೇರಳ ರಾಜ್ಯ ಲಾಟರಿ ಇಲಾಖೆಯ ಅಧಿಕೃತ ಫಲಿತಾಂಶವನ್ನು ಪರಿಶೀಲಿಸಿ.',
+    homeLiveNote: 'ನೇರ ಫಲಿತಾಂಶಗಳು ಬದಲಾಗಬಹುದು. ಬಹುಮಾನ ಪಡೆಯುವ ಮೊದಲು ಅಧಿಕೃತ ಫಲಿತಾಂಶವನ್ನು ಪರಿಶೀಲಿಸಿ.', homeAfternoon: 'ಮಧ್ಯಾಹ್ನ',
 
     scheduleH1: 'ಕೇರಳ ಲಾಟರಿ ವಾರದ ವೇಳಾಪಟ್ಟಿ',
     scheduleSubtitle: 'ಪ್ರತಿ ಕೇರಳ ಲಾಟರಿ ಡ್ರಾ ದಿನ ಮತ್ತು ಸಮಯ ಒಂದೇ ಪಟ್ಟಿಯಲ್ಲಿ.',

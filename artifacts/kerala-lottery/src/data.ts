@@ -158,6 +158,14 @@ export function getLatestResult(slug?: string) {
   return [...filtered].sort((a, b) => b.drawDate.localeCompare(a.drawDate) || b.lastUpdated.localeCompare(a.lastUpdated))[0];
 }
 
+// Matches prerender.mjs getLatestHomeDraw(): a pending placeholder must not
+// replace the published draw featured in the Malayalam homepage HTML.
+export function getLatestResultWithFirstPrize() {
+  return [...results]
+    .filter(result => result.prizes?.some(prize => prize.tier === '1st Prize' && prize.numbers?.length > 0))
+    .sort((a, b) => b.drawDate.localeCompare(a.drawDate) || b.lastUpdated.localeCompare(a.lastUpdated))[0];
+}
+
 export function getResultsForLottery(slug: string) {
   return results
     .filter((result) => result.lotterySlug === slug)
