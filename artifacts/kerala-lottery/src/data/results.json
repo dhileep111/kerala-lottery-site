@@ -7,14 +7,17 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-05T09:45:47.866788Z",
+    "lastUpdated": "2026-12-05T09:50:47.710836Z",
     "summary": "Result for Karunya KR-778. 6/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
         "amount": "₹1,00,00,000",
         "numbers": [
-          "KD 465734"
+          {
+            "ticket": "KD 465734",
+            "district": "Thrissur"
+          }
         ]
       },
       {
@@ -38,14 +41,20 @@
         "tier": "2nd Prize",
         "amount": "₹25,00,000",
         "numbers": [
-          "KC 238965"
+          {
+            "ticket": "KC 238965",
+            "district": "Palakkad"
+          }
         ]
       },
       {
         "tier": "3rd Prize",
         "amount": "₹10,00,000",
         "numbers": [
-          "KB 634489"
+          {
+            "ticket": "KB 634489",
+            "district": "Malappuram"
+          }
         ]
       },
       {
