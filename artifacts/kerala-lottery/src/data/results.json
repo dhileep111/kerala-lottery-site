@@ -4,11 +4,11 @@
     "drawCode": "KR-778",
     "drawDate": "2026-12-05",
     "displayDate": "December 05, 2026",
-    "status": "live",
+    "status": "verified",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-05T10:01:15.373070Z",
-    "summary": "Result for Karunya KR-778. 8/10 tiers updated.",
+    "lastUpdated": "2026-12-05T10:05:39.761774Z",
+    "summary": "Result for Karunya KR-778. 9/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
@@ -209,7 +209,37 @@
       {
         "tier": "8th Prize",
         "amount": "₹200",
-        "numbers": []
+        "numbers": [
+          "5990",
+          "9420",
+          "7333",
+          "9443",
+          "4396",
+          "6910",
+          "5786",
+          "0098",
+          "9143",
+          "1253",
+          "9617",
+          "6374",
+          "6831",
+          "0167",
+          "6740",
+          "2566",
+          "9585",
+          "3580",
+          "0527",
+          "1668",
+          "5392",
+          "1760",
+          "2684",
+          "6553",
+          "8317",
+          "1115",
+          "3813",
+          "0595",
+          "3006"
+        ]
       },
       {
         "tier": "9th Prize",
