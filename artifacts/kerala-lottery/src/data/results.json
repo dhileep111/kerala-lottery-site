@@ -7,14 +7,17 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-06T09:45:48.758963Z",
-    "summary": "Result for Samrudhi SM-84. 6/10 tiers updated.",
+    "lastUpdated": "2026-12-06T09:50:47.305034Z",
+    "summary": "Result for Samrudhi SM-84. 7/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
         "amount": "₹1,00,00,000",
         "numbers": [
-          "MX 649132"
+          {
+            "ticket": "MX 649132",
+            "district": "Palakkad"
+          }
         ]
       },
       {
@@ -38,14 +41,20 @@
         "tier": "2nd Prize",
         "amount": "₹25,00,000",
         "numbers": [
-          "MV 372494"
+          {
+            "ticket": "MV 372494",
+            "district": "Kannur"
+          }
         ]
       },
       {
         "tier": "3rd Prize",
         "amount": "₹5,00,000",
         "numbers": [
-          "MN 984572"
+          {
+            "ticket": "MN 984572",
+            "district": "Kannur"
+          }
         ]
       },
       {
@@ -88,7 +97,26 @@
       {
         "tier": "6th Prize",
         "amount": "₹1,000",
-        "numbers": []
+        "numbers": [
+          "6370",
+          "6385",
+          "9984",
+          "1465",
+          "6324",
+          "1448",
+          "1058",
+          "7013",
+          "8104",
+          "8954",
+          "2285",
+          "3680",
+          "2680",
+          "2902",
+          "3917",
+          "6399",
+          "5929",
+          "6110"
+        ]
       },
       {
         "tier": "7th Prize",
