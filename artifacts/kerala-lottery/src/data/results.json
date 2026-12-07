@@ -7,8 +7,8 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-07T09:50:48.281557Z",
-    "summary": "Result for Bhagyathara BT-83. 6/10 tiers updated.",
+    "lastUpdated": "2026-12-07T09:55:35.347208Z",
+    "summary": "Result for Bhagyathara BT-83. 8/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
@@ -97,12 +97,58 @@
       {
         "tier": "6th Prize",
         "amount": "₹1,000",
-        "numbers": []
+        "numbers": [
+          "0222",
+          "0402",
+          "0420",
+          "1234",
+          "1283",
+          "1365",
+          "1513",
+          "1637",
+          "1825",
+          "1894",
+          "3297",
+          "3953",
+          "4283",
+          "4614",
+          "4975",
+          "6007",
+          "6177",
+          "6964",
+          "7841",
+          "7851",
+          "8033",
+          "8427",
+          "8953",
+          "9099",
+          "9317"
+        ]
       },
       {
         "tier": "7th Prize",
         "amount": "₹500",
-        "numbers": []
+        "numbers": [
+          "5525",
+          "5444",
+          "8478",
+          "7301",
+          "6985",
+          "5163",
+          "2695",
+          "1129",
+          "0102",
+          "0374",
+          "7296",
+          "9799",
+          "4592",
+          "8249",
+          "8649",
+          "5869",
+          "7438",
+          "4146",
+          "2687"
+        ]
       },
       {
         "tier": "8th Prize",
