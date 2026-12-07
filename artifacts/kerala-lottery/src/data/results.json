@@ -7,8 +7,8 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-07T09:40:49.813726Z",
-    "summary": "Result for Bhagyathara BT-83. 2/10 tiers updated.",
+    "lastUpdated": "2026-12-07T09:45:49.300899Z",
+    "summary": "Result for Bhagyathara BT-83. 6/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
@@ -21,28 +21,69 @@
         "tier": "Consolation Prize",
         "amount": "₹5,000",
         "numbers": [
-          "BT 350970"
+          "BA 350970",
+          "BB 350970",
+          "BC 350970",
+          "BD 350970",
+          "BE 350970",
+          "BF 350970",
+          "BG 350970",
+          "BH 350970",
+          "BJ 350970",
+          "BK 350970",
+          "BM 350970"
         ]
       },
       {
         "tier": "2nd Prize",
         "amount": "₹30,00,000",
-        "numbers": []
+        "numbers": [
+          "BE 673973"
+        ]
       },
       {
         "tier": "3rd Prize",
         "amount": "₹5,00,000",
-        "numbers": []
+        "numbers": [
+          "BC 324712"
+        ]
       },
       {
         "tier": "4th Prize",
         "amount": "₹5,000",
-        "numbers": []
+        "numbers": [
+          "0052",
+          "0867",
+          "1047",
+          "1415",
+          "3426",
+          "3951",
+          "4427",
+          "4429",
+          "4556",
+          "5105",
+          "5181",
+          "5603",
+          "5947",
+          "6302",
+          "7861",
+          "8534",
+          "8723",
+          "9175",
+          "9831"
+        ]
       },
       {
         "tier": "5th Prize",
         "amount": "₹2,000",
-        "numbers": []
+        "numbers": [
+          "0058",
+          "2460",
+          "4307",
+          "4864",
+          "6382",
+          "8405"
+        ]
       },
       {
         "tier": "6th Prize",
