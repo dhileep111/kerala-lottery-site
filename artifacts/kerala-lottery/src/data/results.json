@@ -7,14 +7,17 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-08T09:45:47.872156Z",
-    "summary": "Result for Sthree Sakthi SS-549. 6/10 tiers updated.",
+    "lastUpdated": "2026-12-08T09:50:49.410907Z",
+    "summary": "Result for Sthree Sakthi SS-549. 7/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
         "amount": "₹1,00,00,000",
         "numbers": [
-          "SS 905504"
+          {
+            "ticket": "SS 905504",
+            "district": "Thiruvananthapuram"
+          }
         ]
       },
       {
@@ -38,14 +41,20 @@
         "tier": "2nd Prize",
         "amount": "₹30,00,000",
         "numbers": [
-          "SX 412507"
+          {
+            "ticket": "SX 412507",
+            "district": "Kozhikode"
+          }
         ]
       },
       {
         "tier": "3rd Prize",
         "amount": "₹5,00,000",
         "numbers": [
-          "SZ 650042"
+          {
+            "ticket": "SZ 650042",
+            "district": "Kozhikode"
+          }
         ]
       },
       {
@@ -88,7 +97,26 @@
       {
         "tier": "6th Prize",
         "amount": "₹1,000",
-        "numbers": []
+        "numbers": [
+          "7227",
+          "4838",
+          "8153",
+          "5372",
+          "9819",
+          "2812",
+          "5059",
+          "5312",
+          "7771",
+          "0507",
+          "9677",
+          "3298",
+          "9648",
+          "8120",
+          "8803",
+          "5004",
+          "0246",
+          "7674"
+        ]
       },
       {
         "tier": "7th Prize",
