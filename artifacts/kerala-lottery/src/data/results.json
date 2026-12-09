@@ -7,8 +7,8 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-09T09:50:50.402890Z",
-    "summary": "Result for Dhanalekshmi DL-81. 6/10 tiers updated.",
+    "lastUpdated": "2026-12-09T09:55:38.241367Z",
+    "summary": "Result for Dhanalekshmi DL-81. 8/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
@@ -88,12 +88,57 @@
       {
         "tier": "6th Prize",
         "amount": "₹1,000",
-        "numbers": []
+        "numbers": [
+          "0347",
+          "0738",
+          "1822",
+          "2779",
+          "3592",
+          "3804",
+          "3995",
+          "4067",
+          "4519",
+          "4868",
+          "5196",
+          "5418",
+          "5635",
+          "6178",
+          "6349",
+          "6735",
+          "6738",
+          "6828",
+          "7238",
+          "7318",
+          "8292",
+          "9027",
+          "9127",
+          "9465",
+          "9781"
+        ]
       },
       {
         "tier": "7th Prize",
         "amount": "₹500",
-        "numbers": []
+        "numbers": [
+          "2033",
+          "9916",
+          "8565",
+          "2962",
+          "7283",
+          "0763",
+          "2496",
+          "1294",
+          "1917",
+          "1051",
+          "6526",
+          "5078",
+          "1138",
+          "8429",
+          "5267",
+          "6342",
+          "2016",
+          "7398"
+        ]
       },
       {
         "tier": "8th Prize",
