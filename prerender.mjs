@@ -935,7 +935,9 @@ function buildHomeContent(lang = 'en', { extras = false } = {}) {
     return `<main>${holidayNotice || ''}<p>${e(intro.notice)}</p><h1>${e(intro.h1)}</h1><p>${e(intro.subtitle)}</p>${lang === 'ml' ? buildHomeExtrasMl() : ''}</main>`;
   }
   const enH1  = 'Kerala Lottery Result Today';
-  const enTail = ' Innathe lottari result, kulukkal mudivugal — all here the moment each draw is announced.';
+  const enTail = lang === 'en'
+    ? ' Check the latest winning numbers and view the full prize list for each draw.'
+    : ' Innathe lottari result, kulukkal mudivugal — all here the moment each draw is announced.';
   return `<main><h1>${enH1}</h1>${holidayNoticeHtml()}<p>Kerala Lottery results published daily at 3:00 PM IST — Karunya (KR), Sthree Sakthi (SS), Dhanalekshmi (DL), Bhagyathara (BT), Karunya Plus (KN), Suvarna Keralam (SK) and Samrudhi (SM).${enTail}</p>${extras && lang === 'en' ? buildHomeExtrasEn() : ''}</main>`;
 }
 
