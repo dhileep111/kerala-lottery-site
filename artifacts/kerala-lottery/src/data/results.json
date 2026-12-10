@@ -7,14 +7,17 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-10T09:45:50.852865Z",
-    "summary": "Result for Karunya Plus KN-653. 6/10 tiers updated.",
+    "lastUpdated": "2026-12-10T09:50:51.518289Z",
+    "summary": "Result for Karunya Plus KN-653. 7/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
         "amount": "₹1,00,00,000",
         "numbers": [
-          "PJ 594043"
+          {
+            "ticket": "PJ 594043",
+            "district": "Wayanad"
+          }
         ]
       },
       {
@@ -38,14 +41,20 @@
         "tier": "2nd Prize",
         "amount": "₹30,00,000",
         "numbers": [
-          "PD 168075"
+          {
+            "ticket": "PD 168075",
+            "district": "Kasaragod"
+          }
         ]
       },
       {
         "tier": "3rd Prize",
         "amount": "₹5,00,000",
         "numbers": [
-          "PJ 391183"
+          {
+            "ticket": "PJ 391183",
+            "district": "Thrissur"
+          }
         ]
       },
       {
@@ -88,7 +97,24 @@
       {
         "tier": "6th Prize",
         "amount": "₹1,000",
-        "numbers": []
+        "numbers": [
+          "4668",
+          "7315",
+          "2181",
+          "7749",
+          "9291",
+          "6492",
+          "2103",
+          "9701",
+          "2872",
+          "0779",
+          "6931",
+          "9307",
+          "1480",
+          "4920",
+          "8654",
+          "7567"
+        ]
       },
       {
         "tier": "7th Prize",
