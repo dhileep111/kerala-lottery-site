@@ -1,0 +1,19 @@
+{
+  "forms": [
+    {
+      "label": "Form V — prize money claim application",
+      "url": "https://statelottery.kerala.gov.in/images/pdf/forms/form-v.pdf",
+      "purpose": "Read the instructions and check the supporting documents for your claim."
+    },
+    {
+      "label": "Form VII — winner’s affidavit",
+      "url": "https://statelottery.kerala.gov.in/images/pdf/forms/form-vii.pdf",
+      "purpose": "Use when Form V or the Lottery Department asks you to submit an affidavit."
+    }
+  ],
+  "checklist": [
+    "Check the lottery name, draw date, and ticket number against the official result.",
+    "Keep the original winning ticket and read the document checklist in Form V.",
+    "Confirm the correct office and current requirements before submitting your claim."
+  ]
+}

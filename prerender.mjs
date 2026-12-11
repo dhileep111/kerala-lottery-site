@@ -12,6 +12,7 @@ import { fileURLToPath } from 'url';
 const __dir   = dirname(fileURLToPath(import.meta.url));
 const distDir = resolve(__dir, 'artifacts/kerala-lottery/dist/public');
 const dataDir = resolve(__dir, 'artifacts/kerala-lottery/src/data');
+const prizeClaimForms = JSON.parse(readFileSync(resolve(dataDir, 'prize-claim-forms.json'), 'utf8'));
 
 const baseHtml  = readFileSync(`${distDir}/index.html`, 'utf8');
 const lotteries = JSON.parse(readFileSync(`${dataDir}/lotteries.json`, 'utf8'));
@@ -898,6 +899,18 @@ function buildGuessingHowMadeHtml(lang) {
   return `<h2>${e(copy.title)}</h2><p>${e(body)}</p><p><strong>${e(copy.notice)}</strong></p>`;
 }
 
+function buildDownloadFormsContent() {
+  const forms = prizeClaimForms.forms.map(form => `<li><a href="${ea(form.url)}">${e(form.label)}</a> — ${e(form.purpose)}</li>`).join('');
+  const checklist = prizeClaimForms.checklist.map(item => `<li>${e(item)}</li>`).join('');
+  return `<main>
+    <h1>Download Kerala Lottery Forms</h1>
+    <p>Official Kerala State Lotteries PDFs for prize claim applications.</p>
+    <h2>Official claim forms</h2><ul>${forms}</ul>
+    <h2>Before you submit</h2><ul>${checklist}</ul>
+    <p><a href="/lottery-offices">Find lottery office contacts</a></p>
+  </main>`;
+}
+
 // Match HomePage.tsx's visible home notice, H1 and subtitle. The prerender
 // script cannot import i18n.ts, so keep these copies in sync with that page.
 const LOCALIZED_HOME_INTRO = {
@@ -910,6 +923,18 @@ const LOCALIZED_HOME_INTRO = {
     h1: 'കേരള ലോട്ടറി ഫലം ഇന്ന്',
     subtitle: 'നിങ്ങളുടെ ലോട്ടറി തിരഞ്ഞെടുക്കുക — ഫലങ്ങൾ ദിവസവും ഉച്ചയ്ക്ക് 3 മണിക്ക് പുതുക്കുന്നു.',
     notice: 'കേരള ലോട്ടറി ഫലങ്ങൾ ദിവസവും ഉച്ചയ്ക്ക് 3 മണിക്ക് ഇവിടെ പുതുക്കുന്നു. നിങ്ങളുടെ ലോട്ടറി തിരഞ്ഞെടുത്ത് ഇന്നത്തെ ഫലം കാണുക.',
+  },
+  hi: {
+    h1: 'केरल लॉटरी परिणाम आज',
+    subtitle: 'अपनी लॉटरी चुनें — परिणाम रोज़ाना दोपहर 3 बजे अपडेट होते हैं।',
+    notice: 'केरल लॉटरी परिणाम यहां रोज़ाना दोपहर 3 बजे अपडेट होते हैं। अपनी लॉटरी चुनें और आज का परिणाम देखें।',
+    holiday: '{name} — आज केरल लॉटरी ड्रॉ नहीं है, इसलिए कोई नया परिणाम नहीं है। कल हमेशा की तरह जारी रहेगा।',
+  },
+  kn: {
+    h1: 'ಕೇರಳ ಲಾಟರಿ ಫಲಿತಾಂಶ ಇಂದು',
+    subtitle: 'ನಿಮ್ಮ ಲಾಟರಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ — ಫಲಿತಾಂಶಗಳು ಪ್ರತಿದಿನ ಮಧ್ಯಾಹ್ನ 3 ಗಂಟೆಗೆ ನವೀಕರಿಸಲಾಗುತ್ತದೆ.',
+    notice: 'ಕೇರಳ ಲಾಟರಿ ಫಲಿತಾಂಶಗಳು ಇಲ್ಲಿ ಪ್ರತಿದಿನ ಮಧ್ಯಾಹ್ನ 3 ಗಂಟೆಗೆ ನವೀಕರಿಸಲಾಗುತ್ತದೆ. ನಿಮ್ಮ ಲಾಟರಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ ಇಂದಿನ ಫಲಿತಾಂಶ ನೋಡಿ.',
+    holiday: '{name} — ಇಂದು ಕೇರಳ ಲಾಟರಿ ಡ್ರಾ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಹೊಸ ಫಲಿತಾಂಶ ಇಲ್ಲ. ನಾಳೆ ಎಂದಿನಂತೆ ಮುಂದುವರಿಯುತ್ತದೆ.',
   },
 };
 
@@ -929,7 +954,9 @@ function buildHomeContent(lang = 'en', { extras = false } = {}) {
   }
   if (intro) {
     const holiday = todayHolidayName();
-    const holidayNotice = holiday && (lang === 'ta'
+    const holidayNotice = holiday && (intro.holiday
+      ? `<p><strong>${e(intro.holiday.replace('{name}', holiday))}</strong></p>`
+      : lang === 'ta'
       ? `<p>🎉 <strong>இன்று ${e(holiday)}</strong> — இன்று லாட்டரி டிராவ் இல்லை. நாளை வழக்கம் போல் தொடரும்.</p>`
       : `<p><strong>${e(holiday)} — ഇന്ന് കേരള ലോട്ടറി ഡ്രോ ഇല്ല, അതിനാൽ പുതിയ ഫലവുമില്ല. നാളെ പതിവുപോലെ തുടരും.</strong></p>`);
     return `<main>${holidayNotice || ''}<p>${e(intro.notice)}</p><h1>${e(intro.h1)}</h1><p>${e(intro.subtitle)}</p>${lang === 'ml' ? buildHomeExtrasMl() : ''}</main>`;
@@ -1157,9 +1184,6 @@ const staticRoutes = [
   { path: '/faq', title: 'Kerala Lottery FAQ — Results, Prize Claim & Ticket Verification',
     desc: 'Answers to common Kerala Lottery questions: when results are published, how to verify a ticket, how to claim a prize, and tax on winnings.',
     content: `<main><h1>Kerala Lottery FAQ</h1><p>Frequently asked questions about Kerala lottery results, ticket verification, prize claims, and tax on winnings.</p></main>` },
-  { path: '/lottery-offices', title: 'Kerala Lottery District Offices — Addresses & Contact Numbers',
-    desc: 'Complete list of all 14 Kerala District Lottery Offices with addresses, phone numbers and working hours. Find your nearest office for prize claims.',
-    content: `<main><h1>Kerala Lottery District Offices</h1><p>Directory of all 14 Kerala District Lottery Offices. Contact the Directorate of Kerala State Lotteries at 0471-2305193 or visit Vikas Bhavan, Thiruvananthapuram for prizes above ₹1,00,000.</p></main>` },
   { path: '/about', title: 'About Kerala Ticket Results', desc: 'About keralaticketresults.in.',
     content: `<main><h1>About Kerala Ticket Results</h1><p>Kerala Ticket Results (keralaticketresults.in) is an independent informational website providing daily Kerala lottery result updates.</p></main>` },
   { path: '/contact', title: 'Contact | Kerala Ticket Results', desc: 'Contact Kerala Ticket Results.',
@@ -1170,10 +1194,11 @@ const staticRoutes = [
     content: `<main><h1>Privacy Policy</h1></main>` },
   { path: '/terms', title: 'Terms and Conditions | Kerala Ticket Results', desc: 'Terms for keralaticketresults.in.',
     content: `<main><h1>Terms and Conditions</h1></main>` },
-  { path: '/lottery-offices', title: 'Kerala Lottery Offices', desc: 'District lottery offices.',
-    content: `<main><h1>Kerala Lottery Offices</h1></main>` },
+  { path: '/lottery-offices', title: 'Kerala Lottery Offices',
+    desc: 'Find the official Kerala State Lotteries contact page and information on prize claim forms.',
+    content: `<main><h1>Kerala Lottery Offices</h1><p>Contact the Kerala State Lotteries Directorate or your district lottery office to confirm where to submit a prize claim.</p><ul><li><a href="https://www.lotteryagent.kerala.gov.in/contact">Official Kerala State Lotteries contacts</a></li><li><a href="/download-forms">Official prize claim forms</a></li><li><a href="/claim-guide">Prize claim guide</a></li></ul></main>` },
   { path: '/download-forms', title: 'Kerala Lottery Prize Claim Forms', desc: 'Download claim forms.',
-    content: `<main><h1>Download Kerala Lottery Forms</h1></main>` },
+    content: buildDownloadFormsContent() },
   { path: '/prize-tax-calculator', title: 'Kerala Lottery Prize Tax Calculator — TDS & Commission',
     desc: 'Calculate exactly how much you receive after agent commission and TDS on any Kerala lottery prize, with worked examples.',
     content: buildPrizeTaxCalculatorContent('en') },
@@ -1254,11 +1279,6 @@ const STATIC_TA_OVERRIDES = [
     title: 'கேரளா லாட்டரி கேள்வி பதில்கள்',
     desc: 'கேரளா லாட்டரி முடிவுகள், டிக்கெட் சரிபார்ப்பு, பரிசு பெறுதல் மற்றும் வரி பற்றிய பொதுவான கேள்விகளுக்கான பதில்கள்.',
     content: `<main><h1>கேரளா லாட்டரி கேள்வி பதில்கள்</h1><p>கேரளா லாட்டரி முடிவுகள், டிக்கெட் சரிபார்ப்பு, பரிசு பெறுதல் மற்றும் வெற்றித் தொகைக்கான வரி குறித்த பொதுவான கேள்விகள்.</p></main>`,
-  },
-  { // /lottery-offices
-    title: 'கேரளா லாட்டரி மாவட்ட அலுவலகங்கள் — முகவரி மற்றும் தொடர்பு எண்கள்',
-    desc: 'அனைத்து 14 கேரளா மாவட்ட லாட்டரி அலுவலகங்களின் முகவரி, தொலைபேசி எண் மற்றும் வேலை நேரம்.',
-    content: `<main><h1>கேரளா லாட்டரி மாவட்ட அலுவலகங்கள்</h1><p>அனைத்து 14 கேரளா மாவட்ட லாட்டரி அலுவலகங்களின் விவரப்பட்டியல். ₹1,00,000-க்கு மேற்பட்ட பரிசுகளுக்கு திருவனந்தபுரம் விகாஸ் பவனில் உள்ள கேரளா மாநில லாட்டரி இயக்குநரகத்தை 0471-2305193 என்ற எண்ணில் தொடர்பு கொள்ளவும்.</p></main>`,
   },
   { // /about
     title: 'Kerala Ticket Results பற்றி',
@@ -1344,9 +1364,6 @@ const STATIC_ML_OVERRIDES = [
   { title: 'കേരള ലോട്ടറി പതിവ് ചോദ്യങ്ങൾ',
     desc: 'ഫലം, ടിക്കറ്റ് പരിശോധന, സമ്മാനം നേടൽ എന്നിവയെക്കുറിച്ചുള്ള പൊതുവായ ചോദ്യങ്ങൾ.',
     content: `<main><h1>കേരള ലോട്ടറി പതിവ് ചോദ്യങ്ങൾ</h1><p>ഫലം, ടിക്കറ്റ് പരിശോധന, സമ്മാനം നേടൽ, നികുതി എന്നിവയെക്കുറിച്ചുള്ള പൊതുവായ ചോദ്യങ്ങൾ.</p></main>` },
-  { title: 'കേരള ലോട്ടറി ജില്ലാ ഓഫീസുകൾ — വിലാസവും ഫോൺ നമ്പറും',
-    desc: '14 ജില്ലാ ലോട്ടറി ഓഫീസുകളുടെ വിലാസം, ഫോൺ നമ്പർ, പ്രവർത്തന സമയം.',
-    content: `<main><h1>കേരള ലോട്ടറി ജില്ലാ ഓഫീസുകൾ</h1><p>14 ജില്ലാ ലോട്ടറി ഓഫീസുകളുടെ വിവരപ്പട്ടിക. ₹1,00,000-ൽ കൂടുതലുള്ള സമ്മാനങ്ങൾക്ക് തിരുവനന്തപുരം വികാസ് ഭവനിലെ കേരള സംസ്ഥാന ലോട്ടറി ഡയറക്ടറേറ്റിനെ 0471-2305193 എന്ന നമ്പറിൽ ബന്ധപ്പെടുക.</p></main>` },
   { title: 'Kerala Ticket Results-നെക്കുറിച്ച്',
     desc: 'keralaticketresults.in — കേരള ലോട്ടറി ഫലങ്ങൾ നൽകുന്ന സ്വതന്ത്ര വെബ്സൈറ്റ്.',
     content: `<main><h1>Kerala Ticket Results-നെക്കുറിച്ച്</h1><p>Kerala Ticket Results (keralaticketresults.in) കേരള ലോട്ടറി ഫലങ്ങൾ ദിവസവും നൽകുന്ന ഒരു സ്വതന്ത്ര വിവര വെബ്സൈറ്റാണ്.</p></main>` },
@@ -1412,9 +1429,6 @@ const STATIC_HI_OVERRIDES = [
   { title: 'केरल लॉटरी सामान्य प्रश्न',
     desc: 'परिणाम, टिकट जांच और पुरस्कार दावे से जुड़े सामान्य सवालों के जवाब।',
     content: `<main><h1>केरल लॉटरी सामान्य प्रश्न</h1><p>परिणाम, टिकट जांच, पुरस्कार दावे और कर से जुड़े सामान्य सवालों के जवाब।</p></main>` },
-  { title: 'केरल लॉटरी जिला कार्यालय — पता और फ़ोन नंबर',
-    desc: 'सभी 14 जिला लॉटरी कार्यालयों के पते, फ़ोन नंबर और कार्य समय।',
-    content: `<main><h1>केरल लॉटरी जिला कार्यालय</h1><p>सभी 14 जिला लॉटरी कार्यालयों की सूची। ₹1,00,000 से अधिक के पुरस्कारों के लिए तिरुवनंतपुरम के विकास भवन में केरल राज्य लॉटरी निदेशालय से 0471-2305193 पर संपर्क करें।</p></main>` },
   { title: 'Kerala Ticket Results के बारे में',
     desc: 'keralaticketresults.in — केरल लॉटरी परिणाम देने वाली स्वतंत्र वेबसाइट।',
     content: `<main><h1>Kerala Ticket Results के बारे में</h1><p>Kerala Ticket Results (keralaticketresults.in) रोज़ाना केरल लॉटरी परिणाम देने वाली एक स्वतंत्र सूचना वेबसाइट है।</p></main>` },
@@ -1479,9 +1493,6 @@ const STATIC_KN_OVERRIDES = [
   { title: 'ಕೇರಳ ಲಾಟರಿ ಪ್ರಶ್ನೋತ್ತರಗಳು',
     desc: 'ಫಲಿತಾಂಶ, ಟಿಕೆಟ್ ಪರಿಶೀಲನೆ ಮತ್ತು ಬಹುಮಾನ ಪಡೆಯುವಿಕೆ ಬಗ್ಗೆ ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳು.',
     content: `<main><h1>ಕೇರಳ ಲಾಟರಿ ಪ್ರಶ್ನೋತ್ತರಗಳು</h1><p>ಫಲಿತಾಂಶ, ಟಿಕೆಟ್ ಪರಿಶೀಲನೆ, ಬಹುಮಾನ ಪಡೆಯುವಿಕೆ ಮತ್ತು ತೆರಿಗೆ ಬಗ್ಗೆ ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳು.</p></main>` },
-  { title: 'ಕೇರಳ ಲಾಟರಿ ಜಿಲ್ಲಾ ಕಚೇರಿಗಳು — ವಿಳಾಸ ಮತ್ತು ಫೋನ್ ಸಂಖ್ಯೆ',
-    desc: 'ಎಲ್ಲಾ 14 ಜಿಲ್ಲಾ ಲಾಟರಿ ಕಚೇರಿಗಳ ವಿಳಾಸ, ಫೋನ್ ಸಂಖ್ಯೆ ಮತ್ತು ಕೆಲಸದ ಸಮಯ.',
-    content: `<main><h1>ಕೇರಳ ಲಾಟರಿ ಜಿಲ್ಲಾ ಕಚೇರಿಗಳು</h1><p>ಎಲ್ಲಾ 14 ಜಿಲ್ಲಾ ಲಾಟರಿ ಕಚೇರಿಗಳ ಪಟ್ಟಿ. ₹1,00,000 ಮೀರಿದ ಬಹುಮಾನಗಳಿಗೆ ತಿರುವನಂತಪುರಂನ ವಿಕಾಸ್ ಭವನದಲ್ಲಿರುವ ಕೇರಳ ರಾಜ್ಯ ಲಾಟರಿ ನಿರ್ದೇಶನಾಲಯವನ್ನು 0471-2305193 ನಲ್ಲಿ ಸಂಪರ್ಕಿಸಿ.</p></main>` },
   { title: 'Kerala Ticket Results ಬಗ್ಗೆ',
     desc: 'keralaticketresults.in — ಕೇರಳ ಲಾಟರಿ ಫಲಿತಾಂಶಗಳನ್ನು ನೀಡುವ ಸ್ವತಂತ್ರ ವೆಬ್‌ಸೈಟ್.',
     content: `<main><h1>Kerala Ticket Results ಬಗ್ಗೆ</h1><p>Kerala Ticket Results (keralaticketresults.in) ಪ್ರತಿದಿನ ಕೇರಳ ಲಾಟರಿ ಫಲಿತಾಂಶಗಳನ್ನು ನೀಡುವ ಸ್ವತಂತ್ರ ಮಾಹಿತಿ ವೆಬ್‌ಸೈಟ್ ಆಗಿದೆ.</p></main>` },
