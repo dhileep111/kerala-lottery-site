@@ -7,14 +7,17 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-11T09:45:46.454264Z",
-    "summary": "Result for Suvarna Keralam SK-81. 6/10 tiers updated.",
+    "lastUpdated": "2026-12-11T09:50:43.133469Z",
+    "summary": "Result for Suvarna Keralam SK-81. 7/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
         "amount": "₹1,00,00,000",
         "numbers": [
-          "RG 919492"
+          {
+            "ticket": "RG 919492",
+            "district": "Thrissur"
+          }
         ]
       },
       {
@@ -38,14 +41,20 @@
         "tier": "2nd Prize",
         "amount": "₹30,00,000",
         "numbers": [
-          "RF 992399"
+          {
+            "ticket": "RF 992399",
+            "district": "Kannur"
+          }
         ]
       },
       {
         "tier": "3rd Prize",
         "amount": "₹5,00,000",
         "numbers": [
-          "RC 132317"
+          {
+            "ticket": "RC 132317",
+            "district": "Thiruvananthapuram"
+          }
         ]
       },
       {
@@ -88,7 +97,20 @@
       {
         "tier": "6th Prize",
         "amount": "₹1,000",
-        "numbers": []
+        "numbers": [
+          "2840",
+          "9492",
+          "3189",
+          "9134",
+          "1278",
+          "0474",
+          "2163",
+          "0516",
+          "7348",
+          "0095",
+          "6596",
+          "6930"
+        ]
       },
       {
         "tier": "7th Prize",
