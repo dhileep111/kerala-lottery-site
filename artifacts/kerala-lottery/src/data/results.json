@@ -7,7 +7,7 @@
     "status": "verified",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-12T10:20:43.463336Z",
+    "lastUpdated": "2026-12-12T10:25:36.295418Z",
     "summary": "Result for Karunya KR-779. 10/10 tiers updated.",
     "prizes": [
       {
@@ -228,6 +228,7 @@
           "1433",
           "1756",
           "1783",
+          "1917",
           "2042",
           "2085",
           "2096",
@@ -347,7 +348,17 @@
           "0571",
           "1107",
           "3946",
-          "3541"
+          "3541",
+          "0784",
+          "0478",
+          "5947",
+          "8647",
+          "8443",
+          "0952",
+          "0405",
+          "1504",
+          "6145",
+          "4157"
         ]
       }
     ]
