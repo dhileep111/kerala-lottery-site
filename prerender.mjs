@@ -16,6 +16,7 @@ const NOVEMBER_ARCHIVE = JSON.parse(readFileSync(resolve(dataDir, 'november-2026
 const ML_RESULTS = JSON.parse(readFileSync(resolve(dataDir, 'malayalam-results-copy.json'), 'utf8'));
 const prizeTaxCopy = JSON.parse(readFileSync(resolve(dataDir, 'prize-tax-copy.json'), 'utf8'));
 const claimInformation = JSON.parse(readFileSync(resolve(dataDir, 'claim-information.json'), 'utf8'));
+const localizedClaims = JSON.parse(readFileSync(resolve(dataDir, 'localized-claim-information.json'), 'utf8'));
 const prizeClaimForms = JSON.parse(readFileSync(resolve(dataDir, 'prize-claim-forms.json'), 'utf8'));
 
 const baseHtml  = readFileSync(`${distDir}/index.html`, 'utf8');
@@ -671,47 +672,6 @@ function buildJackpotContent(lang = 'en') {
   </main>`;
 }
 
-// Mirrors ClaimPrizePage.tsx's TIERS/DOCS-derived FAQ exactly.
-const CLAIM_PRIZE_FAQ = [
-  {
-    question: '1. Select your prize amount',
-    answer: 'Up to ₹5,000: claim at any authorised Kerala lottery agent, 30 days from the draw date. No TDS deducted. '
-      + '₹5,001 – ₹1,00,000: claim at your District Lottery Office, 30 days from the draw date. 30% TDS + surcharge deducted before payment. '
-      + 'Above ₹1,00,000: claim at the Directorate of Kerala State Lotteries, Thiruvananthapuram, in person, 30 days from the draw date. 30% TDS + surcharge applies.',
-  },
-  {
-    question: '2. Documents to bring',
-    answer: 'Original winning ticket, signed on the back, Aadhaar card, PAN card (mandatory for prizes above ₹10,000), '
-      + 'two recent passport-size photographs, Bank passbook or a cancelled cheque, for prize transfer.',
-  },
-  {
-    question: '3. Verify before you travel',
-    answer: "Always cross-check your ticket number, draw code, and date against the official result before visiting an office. "
-      + "Verify at statelottery.kerala.gov.in or your draw's result page on this site.",
-  },
-];
-
-function buildClaimPrizeContent(lang = 'en') {
-  return `<main>
-    <h1>Claim Your Kerala Lottery Prize</h1>
-    <p>Find the right claim location, deadline, and required documents for your Kerala lottery prize amount.${lang === 'ta' ? ' உங்கள் பரிசுத் தொகையைத் தேர்ந்தெடுத்து, எங்கு செல்ல வேண்டும் என்பதைப் பாருங்கள்.' : ''}</p>
-    <table class="table"><thead><tr><th>Prize Amount</th><th>Claim Location</th><th>Deadline</th></tr></thead><tbody>
-      <tr><td>Up to ₹5,000</td><td>Any authorised Kerala lottery agent</td><td>30 days from the draw date</td></tr>
-      <tr><td>₹5,001 – ₹1,00,000</td><td>Your District Lottery Office</td><td>30 days from the draw date</td></tr>
-      <tr><td>Above ₹1,00,000</td><td>Directorate of Kerala State Lotteries, Thiruvananthapuram</td><td>30 days from the draw date</td></tr>
-    </tbody></table>
-    <h2>Documents to bring</h2>
-    <ul>
-      <li>Original winning ticket, signed on the back</li>
-      <li>Aadhaar card</li>
-      <li>PAN card (mandatory for prizes above ₹10,000)</li>
-      <li>Two recent passport-size photographs</li>
-      <li>Bank passbook or a cancelled cheque, for prize transfer</li>
-    </ul>
-    <p>Always verify your winning numbers at <a href="https://statelottery.kerala.gov.in">statelottery.kerala.gov.in</a> before making any claim.</p>
-  </main>`;
-}
-
 // ── Prize Tax Calculator ────────────────────────────────────────
 // claimLocationThreshold, commissionThreshold, commissionRate, tdsThreshold
 // and tdsRate are read from src/data/prize-tax-constants.json — the single
@@ -1099,23 +1059,31 @@ function tamilTime(drawTime) {
 // <html lang="<locale>">, a locale-primary title/desc when supplied, and —
 // for content that already has an <h1> — swaps just the H1, leaving the
 // rest of the page untouched.
-function buildClaimInformation(page) {
-  const c = claimInformation[page];
+function buildClaimInformation(page, lang = 'en') {
+  const locale = localizedClaims.locales[lang];
+  const c = locale ? locale[page] : claimInformation[page];
+  const pageLinks = locale ? localizedClaims.links[page].map(id => {
+    const url = localizedClaims.sources[id];
+    return { label: locale.sourceLabels[id], url: url.startsWith('/') ? '/' + lang + url : url };
+  }) : c.links;
   const list = page === 'guide' ? 'ol' : 'ul';
   const items = c.items.map(item => `<li>${e(item)}</li>`).join('');
-  const links = c.links.map(link => `<li><a href="${ea(link.url)}">${e(link.label)}</a></li>`).join('');
-  return `<main><h1>${e(c.h1)}</h1><p>${e(c.intro)}</p><section><h2>${e(c.section)}</h2><${list}>${items}</${list}></section><section><h2>Sources and next steps</h2><ul>${links}</ul></section></main>`;
+  const links = pageLinks.map(link => `<li><a href="${ea(link.url)}">${e(link.label)}</a></li>`).join('');
+  return `<main><h1>${e(locale ? c.title : c.h1)}</h1><p>${e(c.intro)}</p><section><h2>${e(c.section)}</h2><${list}>${items}</${list}></section><section><h2>${e(locale?.sourcesHeading ?? 'Sources and next steps')}</h2><ul>${links}</ul></section></main>`;
 }
 
 function makeLocaleRoute(route, locale, overrides = {}) {
   const localePath = route.path === '/' ? `/${locale}` : `/${locale}${route.path}`;
-  let content = overrides.content ?? route.localeContent ?? route.content;
+  if (route.claimPage) {
+    const copy = localizedClaims.locales[locale][route.claimPage];
+    overrides = { title: copy.title, desc: copy.description, content: buildClaimInformation(route.claimPage, locale) };
+  }
+  let content = overrides.content ?? route.content;
   if (!overrides.content && overrides.h1 && content) {
     content = content.replace(/<h1>[\s\S]*?<\/h1>/, `<h1>${overrides.h1}</h1>`);
   }
   return {
     ...route,
-    jsonLd: route.localeJsonLd ?? route.jsonLd,
     path: localePath,
     lang: locale,
     enPath: route.path,
@@ -1140,7 +1108,7 @@ const staticRoutes = [
     desc: "Today's Kerala lottery jackpot (1st prize) numbers for all draws. Updated at 3 PM IST daily.",
     content: buildJackpotContent() },
   { path: '/claim-prize', title: claimInformation.prize.title, desc: claimInformation.prize.description,
-    localeJsonLd: [faqSchema(CLAIM_PRIZE_FAQ)], localeContent: buildClaimPrizeContent(),
+    claimPage: 'prize',
     content: buildClaimInformation('prize') },
   { path: '/yesterday-result', title: 'Kerala Lottery Result Yesterday — All Prizes',
     desc: "Yesterday's Kerala lottery result with complete prize list from 1st prize to consolation. Updated daily.",
@@ -1164,7 +1132,7 @@ const staticRoutes = [
     desc: 'Past days\' Kerala lottery guessing numbers — A B C boards and Hot Pick, day by day. For entertainment only.',
     content: `<main><h1>Kerala Lottery Guessing Numbers — Past Days</h1><p>Browse past days' A, B, C board guessing numbers and Hot Picks for Kerala lottery. For entertainment purposes only.</p></main>` },
   { path: '/claim-guide', title: claimInformation.guide.title, desc: claimInformation.guide.description,
-    localeContent: `<main><h1>How to Claim Kerala Lottery Prize</h1><p>Complete guide to claiming Kerala lottery prizes. Prizes up to ₹5,000 can be claimed at any authorised lottery agent. Prizes between ₹5,001 and ₹1,00,000 must be claimed at the District Lottery Office. Prizes above ₹1,00,000 must be claimed at the Directorate of Kerala State Lotteries, Thiruvananthapuram. All prizes must be claimed within 30 days.</p></main>`,
+    claimPage: 'guide',
     content: buildClaimInformation('guide') },
   { path: '/faq', title: 'Kerala Lottery FAQ — Results, Prize Claim & Ticket Verification',
     desc: 'Answers to common Kerala Lottery questions: when results are published, how to verify a ticket, how to claim a prize, and tax on winnings.',
@@ -1216,11 +1184,7 @@ const STATIC_TA_OVERRIDES = [
     desc: 'கேரளா லாட்டரி ஜாக்பாட் இன்று — ₹1 கோடி தினசரி முதல் பரிசு மற்றும் அடுத்த பம்பர் லாட்டரியின் மிகப்பெரிய பரிசு, சமீபத்திய ஜாக்பாட் வெற்றியாளர்களுடன்.',
     content: taH1(buildJackpotContent('ta'), 'கேரளா லாட்டரி ஜாக்பாட்'),
   },
-  { // /claim-prize
-    title: 'பரிசு பெறுவது எப்படி — கேரளா லாட்டரி',
-    desc: 'பரிசு பெறுவது எப்படி — கேரளா லாட்டரி. உங்கள் பரிசுத் தொகைக்கு ஏற்ற இடம் மற்றும் கடைசி தேதியைக் கண்டறியவும்.',
-    content: taH1(buildClaimPrizeContent('ta'), 'உங்கள் கேரளா லாட்டரி பரிசைப் பெறுங்கள்'),
-  },
+  {}, // /claim-prize
   { // /yesterday-result
     title: 'நேற்றைய லாட்டரி முடிவு — அனைத்து பரிசுகளும்',
     desc: 'நேற்றைய கேரளா லாட்டரி முடிவு, முழு பரிசு விவரங்கள், முதல் பரிசு முதல் கடைசி பரிசு வரை.',
@@ -1255,11 +1219,7 @@ const STATIC_TA_OVERRIDES = [
     desc: 'கடந்த நாட்களின் கணிப்பு எண்கள். A, B, C போர்டுகள் மற்றும் ஹாட் பிக், நாள் வாரியாக. வெறும் பொழுதுபோக்கிற்காக மட்டும்.',
     content: `<main><h1>கேரளா லாட்டரி கணிப்பு எண்கள் — கடந்த நாட்கள்</h1><p>கேரளா லாட்டரியின் கடந்த நாட்களின் A, B, C போர்டு கணிப்பு எண்கள் மற்றும் ஹாட் பிக்குகளை பார்வையிடுங்கள். வெறும் பொழுதுபோக்கிற்காக மட்டும்.</p></main>`,
   },
-  { // /claim-guide
-    title: 'கேரளா லாட்டரி பரிசு பெறும் வழிமுறை',
-    desc: 'கேரளா லாட்டரி பரிசு பெறுவது எப்படி — தமிழ்நாடு வசிப்பவர்களுக்கும் வழிகாட்டி.',
-    content: `<main><h1>கேரளா லாட்டரி பரிசு பெறும் வழிமுறை</h1><p>கேரளா லாட்டரி பரிசுகளைப் பெறுவதற்கான முழுமையான வழிகாட்டி. ₹5,000 வரையிலான பரிசுகளை அங்கீகரிக்கப்பட்ட லாட்டரி முகவரிடம் பெறலாம். ₹5,001 முதல் ₹1,00,000 வரையிலான பரிசுகளை மாவட்ட லாட்டரி அலுவலகத்தில் பெற வேண்டும். ₹1,00,000-க்கு மேற்பட்ட பரிசுகளை திருவனந்தபுரம் கேரளா மாநில லாட்டரி இயக்குநரகத்தில் பெற வேண்டும். அனைத்து பரிசுகளும் 30 நாட்களுக்குள் பெறப்பட வேண்டும்.</p></main>`,
-  },
+  {}, // /claim-guide
   { // /faq
     title: 'கேரளா லாட்டரி கேள்வி பதில்கள்',
     desc: 'கேரளா லாட்டரி முடிவுகள், டிக்கெட் சரிபார்ப்பு, பரிசு பெறுதல் மற்றும் வரி பற்றிய பொதுவான கேள்விகளுக்கான பதில்கள்.',
