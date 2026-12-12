@@ -7,8 +7,8 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-12T09:40:41.830829Z",
-    "summary": "Result for Karunya KR-779. 2/10 tiers updated.",
+    "lastUpdated": "2026-12-12T09:45:44.379080Z",
+    "summary": "Result for Karunya KR-779. 6/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
@@ -37,22 +37,53 @@
       {
         "tier": "2nd Prize",
         "amount": "₹25,00,000",
-        "numbers": []
+        "numbers": [
+          "KO 312339"
+        ]
       },
       {
         "tier": "3rd Prize",
         "amount": "₹10,00,000",
-        "numbers": []
+        "numbers": [
+          "KO 586956"
+        ]
       },
       {
         "tier": "4th Prize",
         "amount": "₹5,000",
-        "numbers": []
+        "numbers": [
+          "0070",
+          "0129",
+          "0135",
+          "1075",
+          "1480",
+          "2163",
+          "2227",
+          "3258",
+          "3860",
+          "3870",
+          "4497",
+          "4758",
+          "4955",
+          "6134",
+          "6233",
+          "7693",
+          "7710",
+          "8968",
+          "9971"
+        ]
       },
       {
         "tier": "5th Prize",
         "amount": "₹2,000",
-        "numbers": []
+        "numbers": [
+          "0637",
+          "2535",
+          "3751",
+          "6503",
+          "7694",
+          "9899"
+        ]
       },
       {
         "tier": "6th Prize",
