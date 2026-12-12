@@ -12,6 +12,7 @@ import { fileURLToPath } from 'url';
 const __dir   = dirname(fileURLToPath(import.meta.url));
 const distDir = resolve(__dir, 'artifacts/kerala-lottery/dist/public');
 const dataDir = resolve(__dir, 'artifacts/kerala-lottery/src/data');
+const ML_RESULTS = JSON.parse(readFileSync(resolve(dataDir, 'malayalam-results-copy.json'), 'utf8'));
 const prizeClaimForms = JSON.parse(readFileSync(resolve(dataDir, 'prize-claim-forms.json'), 'utf8'));
 
 const baseHtml  = readFileSync(`${distDir}/index.html`, 'utf8');
@@ -514,7 +515,52 @@ function buildBumperContent(lang = 'en') {
   </main>`;
 }
 
+const mlDateFormat = new Intl.DateTimeFormat('ml-IN', { dateStyle: 'long', timeZone: 'Asia/Kolkata' });
+
+function mlPrizeTable(result) {
+  const c = ML_RESULTS;
+  const rows = result.prizes.map(prize => {
+    const numbers = prize.numbers.map(number => {
+      const ticket = getTicket(number);
+      const district = getDistrict(number);
+      return e(district ? `${ticket} (${district})` : ticket);
+    }).join(', ');
+    return `<tr><th scope="row">${e(c.tiers[prize.tier] ?? prize.tier)}</th><td>${numbers || e(c.pending)}</td><td>${e(prize.amount ?? '')}</td></tr>`;
+  }).join('');
+  return `<div class="table-wrap"><table class="table"><thead><tr><th scope="col">${e(c.tier)}</th><th scope="col">${e(c.number)}</th><th scope="col">${e(c.amount)}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function buildMalayalamResult(archive) {
+  const c = ML_RESULTS;
+  const targetDate = new Date(Date.now() + 330 * 60_000 - 86_400_000).toISOString().slice(0, 10);
+  const result = archive ?? results.filter(row => row.lotterySlug !== 'bumper' && row.drawDate <= targetDate &&
+    row.prizes.some(prize => prize.tier === '1st Prize' && prize.numbers.some(number => getTicket(number))))
+    .sort((one, two) => two.drawDate.localeCompare(one.drawDate) || (two.lastUpdated ?? '').localeCompare(one.lastUpdated ?? ''))[0];
+  const lottery = result ? getLottery(result.lotterySlug) : undefined;
+  const name = lottery ? MALAYALAM_NAMES[lottery.slug] ?? lottery.name : result?.lotterySlug;
+  const date = result && mlDateFormat.format(new Date(result.drawDate + 'T00:00:00+05:30'));
+  const archivePath = result ? `/ml/results/${result.lotterySlug}/${result.drawCode.toLowerCase().replace(/\s+/g, '-')}` : '';
+  const heading = archive ? `${name} ${archive.drawCode} ഫലം — ${date}` : c.heading;
+  const pageUrl = archive ? archivePath : '/ml/yesterday-result';
+  const schema = '<script type="application/ld+json">' + JSON.stringify(breadcrumbSchema([
+    { name: c.home, url: `${SITE}/ml` }, { name: archive ? archive.drawCode : c.yesterday, url: `${SITE}${pageUrl}` },
+  ])) + '</script>';
+  const status = result?.status === 'verified' ? c.verified : result?.status === 'live' ? c.live : c.pending;
+  const intro = `${schema}<h1>${e(heading)}</h1><p>${e(archive ? `${c.date}: ${date} · ${status}` : c.subtitle)}</p>`;
+  if (!result) return `<main>${intro}<p>${e(c.noResult)}</p><p><a href="/ml">${e(c.today)}</a></p></main>`;
+  const first = result.prizes.find(prize => prize.tier === '1st Prize');
+  const firstNumber = first?.numbers.find(number => getTicket(number));
+  const district = firstNumber ? getDistrict(firstNumber) : '';
+  const notice = !archive && result.drawDate !== targetDate
+    ? `<p><strong>${e(holidays[targetDate] ? c.holiday : c.fallback)}</strong></p>` : '';
+  const title = archive ? c.full : `${name} — ${result.drawCode} · ${date}`;
+  const winner = firstNumber ? `<p>${e(c.first)}: <strong>${e(getTicket(firstNumber))}</strong>${district ? ` (${e(district)})` : ''}${first.amount ? ` · ${e(first.amount)}` : ''}</p>` : '';
+  const detailLink = archive ? '' : `<p><a href="${ea(archivePath)}">${e(c.full)}</a></p>`;
+  return `<main>${intro}<section>${notice}${archive ? '' : `<h2>${e(title)}</h2>`}${winner}${archive ? `<h2>${e(title)}</h2>` : ''}${mlPrizeTable(result)}${detailLink}</section><section>${archive ? `<h2>${e(c.claim)}</h2><p>${e(c.claimHelp)}</p>` : ''}<p><a href="https://www.lotteryagent.kerala.gov.in/result/public/">${e(c.official)}</a></p></section></main>`;
+}
+
 function buildYesterdayContent(lang = 'en') {
+  if (lang === 'ml') return buildMalayalamResult();
   const istNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
   const y = new Date(istNow); y.setDate(y.getDate() - 1);
   const targetYmd = `${y.getFullYear()}-${String(y.getMonth()+1).padStart(2,'0')}-${String(y.getDate()).padStart(2,'0')}`;
@@ -1341,7 +1387,7 @@ const STATIC_ML_OVERRIDES = [
     h1: 'കേരള ലോട്ടറി സമ്മാനം നേടുന്ന വിധം' },
   { title: 'ഇന്നലെയുള്ള കേരള ലോട്ടറി ഫലം — എല്ലാ സമ്മാനങ്ങളും',
     desc: 'ഇന്നലെയുള്ള കേരള ലോട്ടറി ഫലം, ഒന്നാം സമ്മാനം മുതൽ അവസാന സമ്മാനം വരെ.',
-    h1: 'ഇന്നലെയുള്ള കേരള ലോട്ടറി ഫലം' },
+    content: buildYesterdayContent('ml') },
   { title: 'കേരള ബമ്പർ ലോട്ടറി 2026 — അടുത്ത നറുക്കെടുപ്പും ഫലങ്ങളും',
     desc: 'അടുത്ത കേരള ബമ്പർ ലോട്ടറി തീയതി, സമ്മാന ഘടന, മുൻകാല ഫലങ്ങൾ.',
     h1: 'കേരള ബമ്പർ ലോട്ടറി' },
@@ -1638,7 +1684,7 @@ const archiveRoutePairs = results.map(r => {
   const mlPat = LOCALE_ARCHIVE_PATTERN.ml(mlName, r.drawCode, r.displayDate, firstP, district);
   const hiPat = LOCALE_ARCHIVE_PATTERN.hi(hiName, r.drawCode, r.displayDate, firstP, district);
   const knPat = LOCALE_ARCHIVE_PATTERN.kn(knName, r.drawCode, r.displayDate, firstP, district);
-  const ml = makeLocaleRoute(en, 'ml', { ...mlPat, h1: mlPat.title });
+  const ml = makeLocaleRoute(en, 'ml', { ...mlPat, content: buildMalayalamResult(r) });
   const hi = makeLocaleRoute(en, 'hi', { ...hiPat, h1: hiPat.title });
   const kn = makeLocaleRoute(en, 'kn', { ...knPat, h1: knPat.title });
   return { en, ta, ml, hi, kn };

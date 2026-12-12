@@ -1,3 +1,4 @@
+import MalayalamResult from '../components/MalayalamResult';
 import { Link, useParams } from 'wouter';
 import { JsonLd } from '../components/JsonLd';
 import { ResultCard } from '../components/ResultCard';
@@ -26,6 +27,8 @@ export default function DrawArchivePage() {
   if (!lottery || !result) {
     return <main className="page"><div className="container"><p>{t(lang, 'resultNotFound')}</p></div></main>;
   }
+
+  if (lang === 'ml') return <MalayalamResult archive={result} tools={<section className="container"><DownloadPdfButton lottery={lottery} result={result} /><ShareResultButton lottery={lottery} result={result} /></section>} />;
 
   const related = getResultsForLottery(lottery.slug).filter((item) => item.drawCode !== result.drawCode).slice(0, 5);
   const pageUrl = `${site.url}${drawPath(result)}`;

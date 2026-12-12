@@ -1,3 +1,4 @@
+import MalayalamResult from '../components/MalayalamResult';
 import { Link } from 'wouter';
 import { results, lotteries, getLottery, drawPath, getFirstPrizeNumber, getTicketText, site } from '../data';
 import { JsonLd, BreadcrumbSchema } from '../components/JsonLd';
@@ -16,6 +17,7 @@ function district(num: unknown): string | null {
 
 export default function YesterdayResultPage() {
   const lang = useLang();
+  if (lang === 'ml') return <MalayalamResult />;
   const today = istNow();
   const yesterday = new Date(today);
   yesterday.setDate(yesterday.getDate() - 1);
