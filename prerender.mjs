@@ -12,6 +12,7 @@ import { fileURLToPath } from 'url';
 const __dir   = dirname(fileURLToPath(import.meta.url));
 const distDir = resolve(__dir, 'artifacts/kerala-lottery/dist/public');
 const dataDir = resolve(__dir, 'artifacts/kerala-lottery/src/data');
+const NOVEMBER_ARCHIVE = JSON.parse(readFileSync(resolve(dataDir, 'november-2026-archive.json'), 'utf8'));
 const ML_RESULTS = JSON.parse(readFileSync(resolve(dataDir, 'malayalam-results-copy.json'), 'utf8'));
 const prizeClaimForms = JSON.parse(readFileSync(resolve(dataDir, 'prize-claim-forms.json'), 'utf8'));
 
@@ -1757,7 +1758,35 @@ const redirectRoutes = [
   },
 ];
 
+function novemberArchiveRoute() {
+  const archive = NOVEMBER_ARCHIVE;
+  const dateFormat = new Intl.DateTimeFormat('en-IN', { dateStyle: 'long', timeZone: 'Asia/Kolkata' });
+  const rows = archive.draws.map(draw => {
+    const label = dateFormat.format(new Date(draw.date + 'T00:00:00+05:30'));
+    return `<tr><td><time datetime="${ea(draw.date)}">${e(label)}</time></td><td>${e(draw.name)}</td><td><a href="${ea(draw.path)}" aria-label="${ea(`${draw.name} ${draw.code} result`)}">${e(draw.code)}</a></td></tr>`;
+  }).join('');
+  return {
+    path: archive.path,
+    title: archive.title,
+    desc: archive.description,
+    jsonLd: [breadcrumbSchema([
+      { name: 'Home', url: `${SITE}/` },
+      { name: 'Results chart', url: `${SITE}/chart` },
+      { name: archive.month, url: `${SITE}${archive.path}` },
+    ])],
+    content: `<main><nav aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/chart">Results chart</a> › <span aria-current="page">${e(archive.month)}</span></nav>
+      <h1>${e(archive.heading)}</h1><p>${e(archive.intro)}</p>
+      <nav aria-label="Archive month"><a href="/chart">All draw dates</a> · <a href="#draws" aria-current="page">${e(archive.month)} draws</a></nav>
+      <p><a href="${ea(archive.source)}">Verify the draw dates and results in the official LOTIS index</a>.</p>
+      <section aria-labelledby="draws"><h2 id="draws">${e(archive.month)} draw list</h2><div class="table-wrap"><table class="table"><caption>Draws listed by date and draw code</caption><thead><tr><th scope="col">Draw date</th><th scope="col">Lottery</th><th scope="col">Draw result</th></tr></thead><tbody>${rows}</tbody></table></div></section></main>`,
+  };
+}
+
+const englishChart = staticRoutes.find(route => route.path === '/chart');
+englishChart.content = englishChart.content.replace('</p>', `</p><p><a href="${ea(NOVEMBER_ARCHIVE.path)}">${e(NOVEMBER_ARCHIVE.month)} draw archive</a></p>`);
+
 const allRoutes = [
+  novemberArchiveRoute(),
   ...staticRoutes, ...staticRoutesTa, ...staticRoutesMl, ...staticRoutesHi, ...staticRoutesKn,
   ...redirectRoutes,
   ...lotteryGuessingRoutes,

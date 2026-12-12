@@ -133,7 +133,9 @@ const localePages = ALT_LOCALES.flatMap((locale) =>
   }))
 );
 
-const allPages = [...enPages, ...localePages];
+// The reviewed monthly pilot has a single English URL.
+const monthlyPilot = JSON.parse(readFileSync(resolve(dataDir, 'november-2026-archive.json'), 'utf8'));
+const allPages = [...enPages, ...localePages, { url: monthlyPilot.path, priority: '0.60', changefreq: 'monthly', lastmod: monthlyPilot.verifiedOn }];
 
 // ── Build XML ─────────────────────────────────────────────────────────
 function urlEntry({ url, priority, changefreq, lastmod }) {

@@ -27,6 +27,8 @@ import SchedulePage from "./pages/SchedulePage";
 import ClaimPrizePage from "./pages/ClaimPrizePage";
 import JackpotPage from "./pages/JackpotPage";
 import PrizeTaxCalculatorPage from "./pages/PrizeTaxCalculatorPage";
+import NovemberArchivePage from "./pages/NovemberArchivePage";
+import novemberArchive from "./data/november-2026-archive.json";
 import NotFound from "./pages/not-found";
 
 
@@ -72,6 +74,7 @@ const routeConfigs: Array<{ path: string; component: ComponentType<any> }> = [
 // English-only here too rather than mirrored.
 const englishOnlyRouteConfigs: Array<{ path: string; component: ComponentType<any> }> = [
   { path: "/guessing-numbers/:slug", component: LotteryGuessingPage },
+  { path: novemberArchive.path, component: NovemberArchivePage },
 ];
 
 function Router() {

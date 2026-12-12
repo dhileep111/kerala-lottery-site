@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import novemberArchive from '../data/november-2026-archive.json';
 import { Link } from 'wouter';
 import { BreadcrumbSchema } from '../components/JsonLd';
 import { results, getLottery, drawPath, getFirstPrizeNumber, site } from '../data';
@@ -62,6 +63,7 @@ export default function ChartPage() {
       <section className="hero" style={{ paddingBottom: 8 }}>
         <h1>{t(lang, 'chartH1')}</h1>
         <p>{t(lang, 'chartSubtitle')}</p>
+        {lang === 'en' && <p><a href={novemberArchive.path}>{novemberArchive.month} draw archive</a></p>}
       </section>
 
       <div className="content-card">
