@@ -7,14 +7,17 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-12T09:45:44.379080Z",
-    "summary": "Result for Karunya KR-779. 6/10 tiers updated.",
+    "lastUpdated": "2026-12-12T09:50:44.246035Z",
+    "summary": "Result for Karunya KR-779. 7/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
         "amount": "₹1,00,00,000",
         "numbers": [
-          "KU 662632"
+          {
+            "ticket": "KU 662632",
+            "district": "Alappuzha"
+          }
         ]
       },
       {
@@ -38,14 +41,20 @@
         "tier": "2nd Prize",
         "amount": "₹25,00,000",
         "numbers": [
-          "KO 312339"
+          {
+            "ticket": "KO 312339",
+            "district": "Kollam"
+          }
         ]
       },
       {
         "tier": "3rd Prize",
         "amount": "₹10,00,000",
         "numbers": [
-          "KO 586956"
+          {
+            "ticket": "KO 586956",
+            "district": "Idukki"
+          }
         ]
       },
       {
@@ -88,7 +97,13 @@
       {
         "tier": "6th Prize",
         "amount": "₹1,000",
-        "numbers": []
+        "numbers": [
+          "8985",
+          "8503",
+          "8032",
+          "9346",
+          "4935"
+        ]
       },
       {
         "tier": "7th Prize",
