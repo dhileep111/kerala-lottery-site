@@ -1,3 +1,4 @@
+import ClaimInformation from '../components/ClaimInformation';
 import { JsonLd } from '../components/JsonLd';
 import { site } from '../data';
 import { useLang, t } from '../lib/i18n';
@@ -12,6 +13,7 @@ const claimSteps = [
 
 export default function ClaimGuidePage() {
   const lang = useLang();
+  if (lang === 'en') return <ClaimInformation page="guide" />;
   return (
     <main className="page"><div className="container">
       <JsonLd data={{

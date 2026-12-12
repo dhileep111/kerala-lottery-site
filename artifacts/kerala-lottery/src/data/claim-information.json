@@ -1,0 +1,77 @@
+{
+  "guide": {
+    "title": "How to Claim a Kerala Lottery Prize — Forms and Steps",
+    "description": "Check the official result, prepare your original ticket and claim forms, and confirm the submission process for your Kerala lottery prize.",
+    "h1": "How to Claim a Kerala Lottery Prize",
+    "intro": "Start by verifying the draw. Keep the original ticket and follow the instructions for that specific scheme.",
+    "section": "Claim checklist",
+    "items": [
+      "Match the lottery name, draw code, date and qualifying ticket details against the official result.",
+      "Keep the original ticket and complete the winner details on its reverse as instructed by the department.",
+      "Check the deadline printed on the official result for your draw and start your claim promptly. For example, the official November 7, 2026 Karunya result (KR-775) instructs winners to surrender their ticket within 90 days.",
+      "The published Form V is for claims above ₹10,000. Follow its instructions for identity, bank details and supporting documents. It references Form VI for joint claims and Form VII for out-of-state winners.",
+      "Confirm where and how to submit before travelling. Form V lists in-person, post and bank submission. Applicable routes depend on the prize and scheme."
+    ],
+    "links": [
+      {
+        "label": "Official LOTIS results",
+        "url": "https://www.lotteryagent.kerala.gov.in/result/public/"
+      },
+      {
+        "label": "Official Karunya KR-775 result — deadline example",
+        "url": "https://www.lotteryagent.kerala.gov.in/results/7f2a4678-0f2d-299f-a327-46f17c36b753#page=4"
+      },
+      {
+        "label": "Form V — prize claims above ₹10,000",
+        "url": "https://statelottery.kerala.gov.in/images/pdf/forms/form-v.pdf"
+      },
+      {
+        "label": "Form VII — out-of-state winner affidavit",
+        "url": "https://statelottery.kerala.gov.in/images/pdf/forms/form-vii.pdf"
+      },
+      {
+        "label": "Published Karunya Plus claim terms",
+        "url": "https://statelottery.kerala.gov.in/images/pdf/prize-structure/karunya_plus-1.pdf#page=6"
+      },
+      {
+        "label": "Where to submit your claim",
+        "url": "/claim-prize"
+      }
+    ]
+  },
+  "prize": {
+    "title": "Where to Claim a Kerala Lottery Prize — Offices and Agents",
+    "description": "Find where to submit a Kerala lottery prize claim by prize amount and residence, with official draw terms and Directorate contacts.",
+    "h1": "Where to Claim a Kerala Lottery Prize",
+    "intro": "Use the claim instructions for your specific draw. The published Karunya Plus terms illustrate how the amount and the winner’s residence can affect the correct contact.",
+    "section": "Where to start",
+    "items": [
+      "Up to ₹5,000: the published Karunya Plus terms allow authorised Kerala lottery agents to collect eligible prize tickets and pay winners.",
+      "Up to ₹1 lakh: the published terms describe claims at district lottery offices or sub-offices. Check which office can handle your claim.",
+      "Above ₹1 lakh, or at ₹1 lakh and above for out-of-state winners under those terms: contact the Directorate. Confirm the rules for your draw and the permitted submission method.",
+      "The collection limits and income-tax withholding threshold serve different purposes. Section 393 sets a ₹10,000 single-transaction TDS threshold for resident lottery payments."
+    ],
+    "links": [
+      {
+        "label": "Official Directorate contacts",
+        "url": "https://www.lotteryagent.kerala.gov.in/contact"
+      },
+      {
+        "label": "Published Karunya Plus claim terms",
+        "url": "https://statelottery.kerala.gov.in/images/pdf/prize-structure/karunya_plus-1.pdf#page=6"
+      },
+      {
+        "label": "Income-tax Act, 2025 — Section 393 (Gazette of India)",
+        "url": "https://egazette.gov.in/WriteReadData/2025/265620.pdf"
+      },
+      {
+        "label": "Step-by-step claim guide",
+        "url": "/claim-guide"
+      },
+      {
+        "label": "Prize claim forms",
+        "url": "/download-forms"
+      }
+    ]
+  }
+}

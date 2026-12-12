@@ -1,3 +1,4 @@
+import ClaimInformation from '../components/ClaimInformation';
 import { useState } from 'react';
 import { Link } from 'wouter';
 import { JsonLd, FaqSchema } from '../components/JsonLd';
@@ -40,6 +41,7 @@ export default function ClaimPrizePage() {
   const lang = useLang();
   const [selected, setSelected] = useState(TIERS[0].id);
   const tier = TIERS.find((t) => t.id === selected) ?? TIERS[0];
+  if (lang === 'en') return <ClaimInformation page="prize" />;
 
   return (
     <main className="page">

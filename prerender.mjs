@@ -14,6 +14,8 @@ const distDir = resolve(__dir, 'artifacts/kerala-lottery/dist/public');
 const dataDir = resolve(__dir, 'artifacts/kerala-lottery/src/data');
 const NOVEMBER_ARCHIVE = JSON.parse(readFileSync(resolve(dataDir, 'november-2026-archive.json'), 'utf8'));
 const ML_RESULTS = JSON.parse(readFileSync(resolve(dataDir, 'malayalam-results-copy.json'), 'utf8'));
+const prizeTaxCopy = JSON.parse(readFileSync(resolve(dataDir, 'prize-tax-copy.json'), 'utf8'));
+const claimInformation = JSON.parse(readFileSync(resolve(dataDir, 'claim-information.json'), 'utf8'));
 const prizeClaimForms = JSON.parse(readFileSync(resolve(dataDir, 'prize-claim-forms.json'), 'utf8'));
 
 const baseHtml  = readFileSync(`${distDir}/index.html`, 'utf8');
@@ -728,97 +730,25 @@ function ptcCalc(gross) {
   return { gross, agentCommission, tds, net, netPercent: gross > 0 ? (net / gross) * 100 : 0 };
 }
 
-function ptcRupees(n) {
-  return '₹' + Math.round(n).toLocaleString('en-IN');
-}
-
-const PTC_COPY = {
-  en: {
-    h1: 'Kerala Lottery Prize Tax Calculator',
-    sub: 'See exactly how much you take home after agent commission and TDS.',
-    examplesTitle: 'Worked examples',
-    examplesIntro: "Here's what a winner actually receives at common prize amounts:",
-    howTitle: 'How the deductions work',
-    howBody: `Kerala lottery agents deduct their commission first, then ${PTC_CONSTANTS.tdsRate}% TDS (Tax Deducted at Source) applies to the remainder of prizes above ${ptcRupees(PTC_CONSTANTS.tdsThreshold)}, under Section 194B of the Income Tax Act. Health & Education Cess and any surcharge are generally assessed separately when you file your return, rather than deducted at source.`,
-    claimTitle: 'Where to claim your prize',
-    disclaimer: 'This calculator gives estimates only, not tax advice. Confirm the exact amount with the Kerala State Lotteries Department or a chartered accountant before making financial decisions.',
-    cols: ['Gross prize', `Agent commission (${PTC_CONSTANTS.commissionRate}%)`, `TDS deducted (${PTC_CONSTANTS.tdsRate}%)`, 'Net amount', 'Net %'],
-  },
-  ta: {
-    h1: 'கேரளா லாட்டரி பரிசு வரி கால்குலேட்டர்',
-    sub: 'ஏஜெண்ட் கமிஷன் மற்றும் TDS கழித்த பிறகு உங்களுக்கு எவ்வளவு கிடைக்கும் என்பதைப் பாருங்கள்.',
-    examplesTitle: 'உதாரண கணக்கீடுகள்',
-    examplesIntro: 'பொதுவான பரிசுத் தொகைகளுக்கு ஒரு வெற்றியாளருக்கு உண்மையில் கிடைப்பது இதோ:',
-    howTitle: 'கழிப்புகள் எவ்வாறு செயல்படுகின்றன',
-    howBody: `கேரளா லாட்டரி ஏஜெண்ட்கள் முதலில் தங்கள் கமிஷனைக் கழிக்கின்றனர், பின்னர் ${ptcRupees(PTC_CONSTANTS.tdsThreshold)}-க்கு மேற்பட்ட பரிசுகளின் மீதமுள்ள தொகைக்கு வருமான வரிச் சட்டம் பிரிவு 194B-ன் கீழ் ${PTC_CONSTANTS.tdsRate}% TDS (மூலத்தில் கழிக்கப்படும் வரி) பொருந்தும். சுகாதாரம் & கல்வி செஸ் மற்றும் எந்த சர்சார்ஜும் பொதுவாக நீங்கள் தாக்கல் செய்யும்போது தனியாக மதிப்பிடப்படுகின்றன, மூலத்தில் கழிக்கப்படுவதில்லை.`,
-    claimTitle: 'உங்கள் பரிசை எங்கே பெறுவது',
-    disclaimer: 'இந்த கால்குலேட்டர் மதிப்பீடுகளை மட்டுமே தருகிறது, வரி ஆலோசனை அல்ல. நிதி முடிவுகளை எடுப்பதற்கு முன் கேரளா மாநில லாட்டரி துறை அல்லது ஒரு பட்டய கணக்காளரிடம் சரியான தொகையை உறுதிப்படுத்தவும்.',
-    cols: ['மொத்த பரிசு', `ஏஜெண்ட் கமிஷன் (${PTC_CONSTANTS.commissionRate}%)`, `TDS கழிப்பு (${PTC_CONSTANTS.tdsRate}%)`, 'நிகர தொகை', 'நிகர %'],
-  },
-  ml: {
-    h1: 'കേരള ലോട്ടറി സമ്മാന നികുതി കാൽക്കുലേറ്റർ',
-    sub: 'ഏജന്റ് കമ്മീഷനും TDS-ഉം കിഴിച്ചതിന് ശേഷം നിങ്ങൾക്ക് ലഭിക്കുന്നത് കൃത്യമായി കാണുക.',
-    examplesTitle: 'ഉദാഹരണ കണക്കുകൂട്ടലുകൾ',
-    examplesIntro: 'സാധാരണ സമ്മാനത്തുകകൾക്ക് ഒരു വിജയിക്ക് യഥാർത്ഥത്തിൽ ലഭിക്കുന്നത് ഇതാ:',
-    howTitle: 'കിഴിവുകൾ എങ്ങനെ പ്രവർത്തിക്കുന്നു',
-    howBody: `കേരള ലോട്ടറി ഏജന്റുമാർ ആദ്യം അവരുടെ കമ്മീഷൻ കിഴിക്കുന്നു, പിന്നീട് ${ptcRupees(PTC_CONSTANTS.tdsThreshold)}-ൽ കൂടുതലുള്ള സമ്മാനങ്ങളുടെ ബാക്കി തുകയ്ക്ക് ആദായനികുതി നിയമം സെക്ഷൻ 194B പ്രകാരം ${PTC_CONSTANTS.tdsRate}% TDS (സ്രോതസ്സിൽ കിഴിവ് ചെയ്യുന്ന നികുതി) ബാധകമാകുന്നു. ആരോഗ്യ & വിദ്യാഭ്യാസ സെസും ഏതെങ്കിലും സർചാർജും സാധാരണയായി നിങ്ങൾ റിട്ടേൺ ഫയൽ ചെയ്യുമ്പോൾ പ്രത്യേകം വിലയിരുത്തപ്പെടുന്നു, സ്രോതസ്സിൽ കിഴിവ് ചെയ്യുന്നതിന് പകരം.`,
-    claimTitle: 'നിങ്ങളുടെ സമ്മാനം എവിടെ നേടാം',
-    disclaimer: 'ഈ കാൽക്കുലേറ്റർ കണക്കുകൾ മാത്രമാണ് നൽകുന്നത്, നികുതി ഉപദേശമല്ല. സാമ്പത്തിക തീരുമാനങ്ങൾ എടുക്കുന്നതിന് മുമ്പ് കേരള സംസ്ഥാന ലോട്ടറി വകുപ്പിനോടോ ഒരു ചാർട്ടേഡ് അക്കൗണ്ടന്റിനോടോ കൃത്യമായ തുക സ്ഥിരീകരിക്കുക.',
-    cols: ['മൊത്തം സമ്മാനം', `ഏജന്റ് കമ്മീഷൻ (${PTC_CONSTANTS.commissionRate}%)`, `TDS കിഴിവ് (${PTC_CONSTANTS.tdsRate}%)`, 'അറ്റ തുക', 'അറ്റ %'],
-  },
-  hi: {
-    h1: 'केरल लॉटरी पुरस्कार टैक्स कैलकुलेटर',
-    sub: 'एजेंट कमीशन और TDS काटने के बाद आपको कितना मिलेगा, यह ठीक-ठीक देखें।',
-    examplesTitle: 'उदाहरण गणनाएँ',
-    examplesIntro: 'सामान्य पुरस्कार राशियों पर विजेता को वास्तव में क्या मिलता है, यह देखें:',
-    howTitle: 'कटौतियाँ कैसे काम करती हैं',
-    howBody: `केरल लॉटरी एजेंट पहले अपना कमीशन काटते हैं, फिर ${ptcRupees(PTC_CONSTANTS.tdsThreshold)} से अधिक के पुरस्कारों की शेष राशि पर आयकर अधिनियम की धारा 194B के तहत ${PTC_CONSTANTS.tdsRate}% TDS (स्रोत पर कर कटौती) लागू होता है। स्वास्थ्य व शिक्षा सेस और कोई भी अधिभार आमतौर पर आपके रिटर्न भरते समय अलग से आंका जाता है, स्रोत पर काटे जाने के बजाय।`,
-    claimTitle: 'अपना पुरस्कार कहाँ प्राप्त करें',
-    disclaimer: 'यह कैलकुलेटर केवल अनुमान देता है, कर सलाह नहीं। कोई भी वित्तीय निर्णय लेने से पहले केरल राज्य लॉटरी विभाग या किसी चार्टर्ड अकाउंटेंट से सटीक राशि की पुष्टि करें।',
-    cols: ['कुल पुरस्कार', `एजेंट कमीशन (${PTC_CONSTANTS.commissionRate}%)`, `TDS कटौती (${PTC_CONSTANTS.tdsRate}%)`, 'शुद्ध राशि', 'शुद्ध %'],
-  },
-  kn: {
-    h1: 'ಕೇರಳ ಲಾಟರಿ ಬಹುಮಾನ ತೆರಿಗೆ ಕ್ಯಾಲ್ಕುಲೇಟರ್',
-    sub: 'ಏಜೆಂಟ್ ಕಮಿಷನ್ ಮತ್ತು TDS ಕಡಿತದ ನಂತರ ನಿಮಗೆ ಎಷ್ಟು ಸಿಗುತ್ತದೆ ಎಂಬುದನ್ನು ನಿಖರವಾಗಿ ನೋಡಿ.',
-    examplesTitle: 'ಉದಾಹರಣೆ ಲೆಕ್ಕಾಚಾರಗಳು',
-    examplesIntro: 'ಸಾಮಾನ್ಯ ಬಹುಮಾನ ಮೊತ್ತಗಳಲ್ಲಿ ವಿಜೇತರಿಗೆ ನಿಜವಾಗಿ ಸಿಗುವುದು ಇಲ್ಲಿದೆ:',
-    howTitle: 'ಕಡಿತಗಳು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತವೆ',
-    howBody: `ಕೇರಳ ಲಾಟರಿ ಏಜೆಂಟರು ಮೊದಲು ತಮ್ಮ ಕಮಿಷನ್ ಅನ್ನು ಕಡಿತಗೊಳಿಸುತ್ತಾರೆ, ನಂತರ ${ptcRupees(PTC_CONSTANTS.tdsThreshold)}ಕ್ಕಿಂತ ಹೆಚ್ಚಿನ ಬಹುಮಾನಗಳ ಉಳಿದ ಮೊತ್ತಕ್ಕೆ ಆದಾಯ ತೆರಿಗೆ ಕಾಯ್ದೆಯ ಸೆಕ್ಷನ್ 194B ಅಡಿಯಲ್ಲಿ ${PTC_CONSTANTS.tdsRate}% TDS (ಮೂಲದಲ್ಲಿ ಕಡಿತಗೊಳಿಸಿದ ತೆರಿಗೆ) ಅನ್ವಯಿಸುತ್ತದೆ. ಆರೋಗ್ಯ ಮತ್ತು ಶಿಕ್ಷಣ ಸೆಸ್ ಮತ್ತು ಯಾವುದೇ ಸರ್‌ಚಾರ್ಜ್ ಅನ್ನು ಸಾಮಾನ್ಯವಾಗಿ ನೀವು ರಿಟರ್ನ್ ಸಲ್ಲಿಸುವಾಗ ಪ್ರತ್ಯೇಕವಾಗಿ ನಿರ್ಣಯಿಸಲಾಗುತ್ತದೆ, ಮೂಲದಲ್ಲಿ ಕಡಿತಗೊಳಿಸುವ ಬದಲು.`,
-    claimTitle: 'ನಿಮ್ಮ ಬಹುಮಾನವನ್ನು ಎಲ್ಲಿ ಪಡೆಯುವುದು',
-    disclaimer: 'ಈ ಕ್ಯಾಲ್ಕುಲೇಟರ್ ಕೇವಲ ಅಂದಾಜುಗಳನ್ನು ನೀಡುತ್ತದೆ, ತೆರಿಗೆ ಸಲಹೆಯಲ್ಲ. ಹಣಕಾಸಿನ ನಿರ್ಧಾರಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳುವ ಮೊದಲು ಕೇರಳ ರಾಜ್ಯ ಲಾಟರಿ ಇಲಾಖೆ ಅಥವಾ ಚಾರ್ಟರ್ಡ್ ಅಕೌಂಟೆಂಟ್‌ನೊಂದಿಗೆ ನಿಖರವಾದ ಮೊತ್ತವನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.',
-    cols: ['ಒಟ್ಟು ಬಹುಮಾನ', `ಏಜೆಂಟ್ ಕಮಿಷನ್ (${PTC_CONSTANTS.commissionRate}%)`, `TDS ಕಡಿತ (${PTC_CONSTANTS.tdsRate}%)`, 'ನಿವ್ವಳ ಮೊತ್ತ', 'ನಿವ್ವಳ %'],
-  },
-};
-
-const PTC_EXAMPLES = [10000000, 2500000, 500000, 100000];
-
 function buildPrizeTaxCalculatorContent(lang = 'en') {
-  const c = PTC_COPY[lang] ?? PTC_COPY.en;
-  const rows = PTC_EXAMPLES.map(amount => {
-    const b = ptcCalc(amount);
-    return `<tr><td>${ptcRupees(b.gross)}</td><td>${ptcRupees(b.agentCommission)}</td><td>${ptcRupees(b.tds)}</td><td>${ptcRupees(b.net)}</td><td>${b.netPercent.toFixed(1)}%</td></tr>`;
-  }).join('');
+  const copy = prizeTaxCopy.copy[lang] ?? prizeTaxCopy.copy.en;
   return `<main>
-    <h1>${e(c.h1)}</h1>
-    <p>${e(c.sub)}</p>
+    <h1>${e(copy.title)}</h1>
+    <p>${e(copy.intro)}</p>
+    <p><strong>${e(copy.notice)}</strong></p>
     <section>
-      <h2>${e(c.examplesTitle)}</h2>
-      <p>${e(c.examplesIntro)}</p>
-      <table class="table"><thead><tr><th>${c.cols.map(e).join('</th><th>')}</th></tr></thead><tbody>${rows}</tbody></table>
+      <h2>${e(copy.taxHeading)}</h2>
+      <p>${e(copy.withholding)}</p>
+      <p>${e(copy.finalTax)}</p>
     </section>
     <section>
-      <h2>${e(c.howTitle)}</h2>
-      <p>${e(c.howBody)}</p>
+      <h2>${e(copy.claimHeading)}</h2>
+      <p>${e(copy.claim)}</p>
     </section>
     <section>
-      <h2>${e(c.claimTitle)}</h2>
-      <table class="table"><thead><tr><th>Prize Amount</th><th>Claim Location</th></tr></thead><tbody>
-        <tr><td>Up to ${ptcRupees(PTC_CONSTANTS.claimLocationThreshold)}</td><td>Any authorised Kerala lottery agent</td></tr>
-        <tr><td>${ptcRupees(PTC_CONSTANTS.claimLocationThreshold + 1)} – ₹1,00,000</td><td>Your District Lottery Office</td></tr>
-        <tr><td>Above ₹1,00,000</td><td>Directorate of Kerala State Lotteries, Thiruvananthapuram</td></tr>
-      </tbody></table>
+      <h2>${e(copy.sourcesHeading)}</h2>
+      <ul>${prizeTaxCopy.links.map(link => `<li><a href="${ea(link.url)}">${e(link.label)}</a></li>`).join('')}</ul>
     </section>
-    <p><em>${e(c.disclaimer)}</em></p>
   </main>`;
 }
 
@@ -1169,14 +1099,23 @@ function tamilTime(drawTime) {
 // <html lang="<locale>">, a locale-primary title/desc when supplied, and —
 // for content that already has an <h1> — swaps just the H1, leaving the
 // rest of the page untouched.
+function buildClaimInformation(page) {
+  const c = claimInformation[page];
+  const list = page === 'guide' ? 'ol' : 'ul';
+  const items = c.items.map(item => `<li>${e(item)}</li>`).join('');
+  const links = c.links.map(link => `<li><a href="${ea(link.url)}">${e(link.label)}</a></li>`).join('');
+  return `<main><h1>${e(c.h1)}</h1><p>${e(c.intro)}</p><section><h2>${e(c.section)}</h2><${list}>${items}</${list}></section><section><h2>Sources and next steps</h2><ul>${links}</ul></section></main>`;
+}
+
 function makeLocaleRoute(route, locale, overrides = {}) {
   const localePath = route.path === '/' ? `/${locale}` : `/${locale}${route.path}`;
-  let content = overrides.content ?? route.content;
+  let content = overrides.content ?? route.localeContent ?? route.content;
   if (!overrides.content && overrides.h1 && content) {
     content = content.replace(/<h1>[\s\S]*?<\/h1>/, `<h1>${overrides.h1}</h1>`);
   }
   return {
     ...route,
+    jsonLd: route.localeJsonLd ?? route.jsonLd,
     path: localePath,
     lang: locale,
     enPath: route.path,
@@ -1200,10 +1139,9 @@ const staticRoutes = [
   { path: '/jackpot', title: 'Kerala Lottery Jackpot Result Today — 1st Prize',
     desc: "Today's Kerala lottery jackpot (1st prize) numbers for all draws. Updated at 3 PM IST daily.",
     content: buildJackpotContent() },
-  { path: '/claim-prize', title: 'How to Claim Kerala Lottery Prize — Guide',
-    desc: 'Step by step guide to claiming your Kerala lottery prize. Claim within 30 days. Documents needed, office locations and process explained.',
-    jsonLd: [faqSchema(CLAIM_PRIZE_FAQ)],
-    content: buildClaimPrizeContent() },
+  { path: '/claim-prize', title: claimInformation.prize.title, desc: claimInformation.prize.description,
+    localeJsonLd: [faqSchema(CLAIM_PRIZE_FAQ)], localeContent: buildClaimPrizeContent(),
+    content: buildClaimInformation('prize') },
   { path: '/yesterday-result', title: 'Kerala Lottery Result Yesterday — All Prizes',
     desc: "Yesterday's Kerala lottery result with complete prize list from 1st prize to consolation. Updated daily.",
     content: buildYesterdayContent() },
@@ -1225,9 +1163,9 @@ const staticRoutes = [
   { path: '/guessing-numbers/archive', title: 'Kerala Lottery Guessing Numbers — Past Days',
     desc: 'Past days\' Kerala lottery guessing numbers — A B C boards and Hot Pick, day by day. For entertainment only.',
     content: `<main><h1>Kerala Lottery Guessing Numbers — Past Days</h1><p>Browse past days' A, B, C board guessing numbers and Hot Picks for Kerala lottery. For entertainment purposes only.</p></main>` },
-  { path: '/claim-guide', title: 'How to Claim Kerala Lottery Prize — Documents, Deadline & Tamil Nadu Guide',
-    desc: 'Step-by-step guide to claim your Kerala lottery prize including Tamil Nadu residents. Documents needed, 30-day deadline, TDS rules.',
-    content: `<main><h1>How to Claim Kerala Lottery Prize</h1><p>Complete guide to claiming Kerala lottery prizes. Prizes up to ₹5,000 can be claimed at any authorised lottery agent. Prizes between ₹5,001 and ₹1,00,000 must be claimed at the District Lottery Office. Prizes above ₹1,00,000 must be claimed at the Directorate of Kerala State Lotteries, Thiruvananthapuram. All prizes must be claimed within 30 days.</p></main>` },
+  { path: '/claim-guide', title: claimInformation.guide.title, desc: claimInformation.guide.description,
+    localeContent: `<main><h1>How to Claim Kerala Lottery Prize</h1><p>Complete guide to claiming Kerala lottery prizes. Prizes up to ₹5,000 can be claimed at any authorised lottery agent. Prizes between ₹5,001 and ₹1,00,000 must be claimed at the District Lottery Office. Prizes above ₹1,00,000 must be claimed at the Directorate of Kerala State Lotteries, Thiruvananthapuram. All prizes must be claimed within 30 days.</p></main>`,
+    content: buildClaimInformation('guide') },
   { path: '/faq', title: 'Kerala Lottery FAQ — Results, Prize Claim & Ticket Verification',
     desc: 'Answers to common Kerala Lottery questions: when results are published, how to verify a ticket, how to claim a prize, and tax on winnings.',
     content: `<main><h1>Kerala Lottery FAQ</h1><p>Frequently asked questions about Kerala lottery results, ticket verification, prize claims, and tax on winnings.</p></main>` },
@@ -1246,8 +1184,8 @@ const staticRoutes = [
     content: `<main><h1>Kerala Lottery Offices</h1><p>Contact the Kerala State Lotteries Directorate or your district lottery office to confirm where to submit a prize claim.</p><ul><li><a href="https://www.lotteryagent.kerala.gov.in/contact">Official Kerala State Lotteries contacts</a></li><li><a href="/download-forms">Official prize claim forms</a></li><li><a href="/claim-guide">Prize claim guide</a></li></ul></main>` },
   { path: '/download-forms', title: 'Kerala Lottery Prize Claim Forms', desc: 'Download claim forms.',
     content: buildDownloadFormsContent() },
-  { path: '/prize-tax-calculator', title: 'Kerala Lottery Prize Tax Calculator — TDS & Commission',
-    desc: 'Calculate exactly how much you receive after agent commission and TDS on any Kerala lottery prize, with worked examples.',
+  { path: '/prize-tax-calculator', title: prizeTaxCopy.copy.en.title,
+    desc: prizeTaxCopy.copy.en.description,
     content: buildPrizeTaxCalculatorContent('en') },
 ];
 
@@ -1363,8 +1301,8 @@ const STATIC_TA_OVERRIDES = [
     content: `<main><h1>கேரளா லாட்டரி படிவங்களைப் பதிவிறக்கு</h1></main>`,
   },
   { // /prize-tax-calculator
-    title: 'கேரளா லாட்டரி பரிசு வரி கால்குலேட்டர்',
-    desc: 'ஏஜெண்ட் கமிஷன் மற்றும் TDS கழித்த பிறகு கேரளா லாட்டரி பரிசில் உங்களுக்கு என்ன கிடைக்கும் என்பதைக் கணக்கிடுங்கள்.',
+    title: prizeTaxCopy.copy.ta.title,
+    desc: prizeTaxCopy.copy.ta.description,
     content: buildPrizeTaxCalculatorContent('ta'),
   },
 ];
@@ -1432,8 +1370,8 @@ const STATIC_ML_OVERRIDES = [
   { title: 'കേരള ലോട്ടറി ഫോമുകൾ ഡൗൺലോഡ്',
     desc: 'സമ്മാന ക്ലെയിം ഫോമുകൾ ഡൗൺലോഡ് ചെയ്യുക.',
     content: `<main><h1>കേരള ലോട്ടറി ഫോമുകൾ ഡൗൺലോഡ്</h1></main>` },
-  { title: 'കേരള ലോട്ടറി സമ്മാന നികുതി കാൽക്കുലേറ്റർ',
-    desc: 'ഏജന്റ് കമ്മീഷനും TDS-ഉം കിഴിച്ചതിന് ശേഷം കേരള ലോട്ടറി സമ്മാനത്തിൽ നിങ്ങൾക്ക് എന്ത് ലഭിക്കും എന്ന് കണക്കാക്കുക.',
+  { title: prizeTaxCopy.copy.ml.title,
+    desc: prizeTaxCopy.copy.ml.description,
     content: buildPrizeTaxCalculatorContent('ml') },
 ];
 const staticRoutesMl = staticRoutes.map((r, i) => makeLocaleRoute(r, 'ml', STATIC_ML_OVERRIDES[i] || {}));
@@ -1497,8 +1435,8 @@ const STATIC_HI_OVERRIDES = [
   { title: 'केरल लॉटरी फॉर्म डाउनलोड करें',
     desc: 'पुरस्कार दावा फॉर्म डाउनलोड करें।',
     content: `<main><h1>केरल लॉटरी फॉर्म डाउनलोड करें</h1></main>` },
-  { title: 'केरल लॉटरी पुरस्कार टैक्स कैलकुलेटर',
-    desc: 'एजेंट कमीशन और TDS काटने के बाद केरल लॉटरी पुरस्कार में आपको क्या मिलेगा, इसकी गणना करें।',
+  { title: prizeTaxCopy.copy.hi.title,
+    desc: prizeTaxCopy.copy.hi.description,
     content: buildPrizeTaxCalculatorContent('hi') },
 ];
 const staticRoutesHi = staticRoutes.map((r, i) => makeLocaleRoute(r, 'hi', STATIC_HI_OVERRIDES[i] || {}));
@@ -1561,8 +1499,8 @@ const STATIC_KN_OVERRIDES = [
   { title: 'ಕೇರಳ ಲಾಟರಿ ಫಾರ್ಮ್‌ಗಳ ಡೌನ್‌ಲೋಡ್',
     desc: 'ಬಹುಮಾನ ಕ್ಲೈಮ್ ಫಾರ್ಮ್‌ಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.',
     content: `<main><h1>ಕೇರಳ ಲಾಟರಿ ಫಾರ್ಮ್‌ಗಳ ಡೌನ್‌ಲೋಡ್</h1></main>` },
-  { title: 'ಕೇರಳ ಲಾಟರಿ ಬಹುಮಾನ ತೆರಿಗೆ ಕ್ಯಾಲ್ಕುಲೇಟರ್',
-    desc: 'ಏಜೆಂಟ್ ಕಮಿಷನ್ ಮತ್ತು TDS ಕಡಿತದ ನಂತರ ಕೇರಳ ಲಾಟರಿ ಬಹುಮಾನದಲ್ಲಿ ನಿಮಗೆ ಏನು ಸಿಗುತ್ತದೆ ಎಂದು ಲೆಕ್ಕಹಾಕಿ.',
+  { title: prizeTaxCopy.copy.kn.title,
+    desc: prizeTaxCopy.copy.kn.description,
     content: buildPrizeTaxCalculatorContent('kn') },
 ];
 const staticRoutesKn = staticRoutes.map((r, i) => makeLocaleRoute(r, 'kn', STATIC_KN_OVERRIDES[i] || {}));
