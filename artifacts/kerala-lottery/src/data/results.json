@@ -7,8 +7,8 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-13T09:40:45.192661Z",
-    "summary": "Result for Samrudhi SM-85. 2/10 tiers updated.",
+    "lastUpdated": "2026-12-13T09:45:45.169596Z",
+    "summary": "Result for Samrudhi SM-85. 6/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
@@ -37,22 +37,53 @@
       {
         "tier": "2nd Prize",
         "amount": "₹25,00,000",
-        "numbers": []
+        "numbers": [
+          "MG 941187"
+        ]
       },
       {
         "tier": "3rd Prize",
         "amount": "₹5,00,000",
-        "numbers": []
+        "numbers": [
+          "MG 826501"
+        ]
       },
       {
         "tier": "4th Prize",
         "amount": "₹5,000",
-        "numbers": []
+        "numbers": [
+          "0672",
+          "0720",
+          "0736",
+          "1279",
+          "2172",
+          "2612",
+          "3369",
+          "3469",
+          "3495",
+          "3706",
+          "4290",
+          "5937",
+          "6468",
+          "6831",
+          "7336",
+          "7765",
+          "8091",
+          "8936",
+          "8971"
+        ]
       },
       {
         "tier": "5th Prize",
         "amount": "₹2,000",
-        "numbers": []
+        "numbers": [
+          "0108",
+          "1156",
+          "1405",
+          "1638",
+          "5255",
+          "6161"
+        ]
       },
       {
         "tier": "6th Prize",
