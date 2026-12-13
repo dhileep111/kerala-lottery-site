@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { useLang, t, ALT_LOCALES, type Lang } from "../lib/i18n";
 
@@ -147,29 +147,51 @@ function hasFixedAncestor(el: Element | null): boolean {
   return false;
 }
 
-// Fixed bars the chips must not cover: AdSense anchor ads, the mobile quickbar and the sticky header.
-function measureAds(): AdLayout {
+const OVERLAY_SELECTOR =
+  'ins.adsbygoogle[data-anchor-status], ins.adsbygoogle[data-anchor-shown], [id^="google_ads"], [id*="anchor-ad"], [class*="anchor-ad"], #onesignal-slidedown-dialog';
+
+// Move only KTR's controls. Ad and notification placement stay under their SDKs' control.
+function measureAds(observe: (el: Element) => void): AdLayout {
   const vh = window.innerHeight;
-  const found = new Set<Element>();
-  document
-    .querySelectorAll(
-      'header.header, nav.mobile-quickbar, ins.adsbygoogle[data-anchor-status], ins.adsbygoogle[data-anchor-shown], [id^="google_ads"], [id*="anchor-ad"], [class*="anchor-ad"]'
-    )
-    .forEach((el) => found.add(el));
+  const header = document.querySelector<HTMLElement>('header.header');
+  const quickbar = document.querySelector<HTMLElement>('nav.mobile-quickbar');
+  const found = new Set(document.querySelectorAll(OVERLAY_SELECTOR));
   document.querySelectorAll('iframe[id^="aswift"]').forEach((f) => {
     if (f.parentElement) found.add(f.parentElement);
   });
   let offset = 0;
   const rects: DOMRect[] = [];
   found.forEach((el) => {
+    if (!hasFixedAncestor(el)) return;
+    observe(el);
     const r = el.getBoundingClientRect();
     if (r.width < 1 || r.height < 1) return;
     const cs = getComputedStyle(el);
     if (cs.display === "none" || cs.visibility === "hidden" || cs.opacity === "0") return;
-    if (!hasFixedAncestor(el)) return;
     rects.push(r);
-    if (r.bottom >= vh - 24 && r.top > vh / 2) offset = Math.max(offset, vh - r.top + 8);
+    if (r.bottom >= vh - 24 && r.top < vh && r.right > 0 && r.left < window.innerWidth) {
+      offset = Math.max(offset, Math.ceil(vh - r.top));
+    }
   });
+  if (header) rects.push(header.getBoundingClientRect());
+  if (quickbar) {
+    observe(quickbar);
+    const value = offset ? `${offset}px` : "";
+    if (quickbar.style.getPropertyValue("--ktr-bottom-overlay") !== value) {
+      if (value) quickbar.style.setProperty("--ktr-bottom-overlay", value);
+      else quickbar.style.removeProperty("--ktr-bottom-overlay");
+    }
+    const r = quickbar.getBoundingClientRect();
+    const blocked = offset > 0 && r.top < (header?.getBoundingClientRect().bottom || 0);
+    if (quickbar.hasAttribute("data-bottom-overlay-blocked") !== blocked) {
+      quickbar.toggleAttribute("data-bottom-overlay-blocked", blocked);
+    }
+    if (r.height && !blocked) {
+      rects.push(r);
+      offset = Math.max(offset, Math.ceil(vh - r.top));
+    }
+  }
+  if (offset) offset += 8;
   return { offset, rects };
 }
 
@@ -273,35 +295,55 @@ export default function AppPrompts() {
   const showPush = kind !== "none" && resultViewed && pushEligible && !pushDismissed;
   const anyChip = showInstall || showPush;
 
-  const relayout = useCallback(() => {
-    const next = measureAds();
+  useEffect(() => {
+    const mobile = window.matchMedia("(max-width: 640px)");
+    let frame = 0;
+    let movingUntil = 0;
+    let observed = new Set<Element>();
+    const resize = new ResizeObserver(() => schedule());
     const sig = (l: AdLayout) =>
       l.offset + "|" + l.rects.map((r) => `${r.left},${r.top},${r.right},${r.bottom}`).join(";");
-    setAd((prev) => (sig(prev) === sig(next) ? prev : next));
-  }, []);
-
-  useEffect(() => {
-    if (!anyChip) return;
-    relayout();
-    let timer = 0;
+    const relayout = () => {
+      frame = 0;
+      const nextObserved = new Set<Element>();
+      const next = measureAds(el => {
+        nextObserved.add(el);
+        if (!observed.has(el)) resize.observe(el);
+      });
+      observed.forEach(el => { if (!nextObserved.has(el)) resize.unobserve(el); });
+      observed = nextObserved;
+      if (anyChip) setAd(prev => sig(prev) === sig(next) ? prev : next);
+      if (performance.now() < movingUntil) schedule();
+    };
     const schedule = () => {
-      clearTimeout(timer);
-      timer = window.setTimeout(relayout, 100);
+      if (!frame && (anyChip || mobile.matches)) frame = window.requestAnimationFrame(relayout);
+    };
+    const onMotion = (event: Event) => {
+      if (event.target instanceof Element && event.target.closest(OVERLAY_SELECTOR)) {
+        movingUntil = performance.now() + 500;
+        schedule();
+      }
     };
     const mo = new MutationObserver(schedule);
     mo.observe(document.body, {
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ["style", "class", "data-anchor-status"],
+      attributeFilter: ["style", "class", "data-anchor-status", "data-anchor-shown"],
     });
     window.addEventListener("resize", schedule);
+    document.addEventListener("transitionrun", onMotion);
+    document.addEventListener("animationstart", onMotion);
+    schedule();
     return () => {
-      clearTimeout(timer);
+      window.cancelAnimationFrame(frame);
+      resize.disconnect();
       mo.disconnect();
       window.removeEventListener("resize", schedule);
+      document.removeEventListener("transitionrun", onMotion);
+      document.removeEventListener("animationstart", onMotion);
     };
-  }, [anyChip, relayout]);
+  }, [anyChip]);
 
   useEffect(() => {
     const box = boxRef.current;
@@ -358,7 +400,8 @@ export default function AppPrompts() {
   const wrap: React.CSSProperties = {
     position: "fixed",
     left: 12,
-    bottom: ad.offset ? ad.offset : "calc(12px + env(safe-area-inset-bottom, 0px))",
+    bottom: "calc(12px + env(safe-area-inset-bottom, 0px))",
+    transform: `translateY(min(0px, calc(12px + env(safe-area-inset-bottom, 0px) - ${ad.offset}px)))`,
     zIndex: 60,
     display: "flex",
     flexDirection: "column",

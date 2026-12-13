@@ -250,7 +250,7 @@ th:last-child, td:last-child { text-align: right; font-weight: 800; color: var(-
 
 /* ── Mobile ──────────────────────────────────────────── */
 @media (max-width: 640px) {
-  body { padding-bottom: 78px; }
+  body { padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
   .container { padding-inline: 14px; }
   .ticker { padding: 6px 0; }
   .ticker__inner { padding-inline: 10px; }
@@ -265,12 +265,19 @@ th:last-child, td:last-child { text-align: right; font-weight: 800; color: var(-
 
   /* Mobile quickbar */
   .mobile-quickbar {
-    position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40;
+    --quickbar-gap: 12px;
+    position: fixed;
+    left: max(var(--quickbar-gap), env(safe-area-inset-left, 0px));
+    right: max(var(--quickbar-gap), env(safe-area-inset-right, 0px));
+    bottom: calc(var(--quickbar-gap) + env(safe-area-inset-bottom, 0px));
+    transform: translateY(min(0px, calc(env(safe-area-inset-bottom, 0px) - var(--ktr-bottom-overlay, 0px))));
+    z-index: 40;
     display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
     background: rgba(255,255,255,.95); border: 1px solid rgba(226,232,240,.95);
     border-radius: 18px; padding: 6px;
     box-shadow: 0 18px 50px rgba(15, 23, 42, .18); backdrop-filter: blur(12px);
   }
+  .mobile-quickbar[data-bottom-overlay-blocked] { visibility: hidden; }
   .mobile-quickbar a {
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     min-height: 52px; border-radius: 12px; background: #f8fafc; color: #172033;
@@ -332,7 +339,7 @@ th:last-child, td:last-child { text-align: right; font-weight: 800; color: var(-
   .section h1, .section h2, .hero h1 { font-size: 27px; }
   .prize-main__amount { font-size: 32px; }
   .result-table-card td { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .mobile-quickbar { left: 8px; right: 8px; bottom: 8px; }
+  .mobile-quickbar { --quickbar-gap: 8px; }
 }
 
 /* ── Breadcrumb nav ───────────────────────────────────── */
