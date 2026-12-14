@@ -322,6 +322,16 @@ th:last-child, td:last-child { text-align: right; font-weight: 800; color: var(-
   .chip { padding: 5px 9px; font-size: 13px; }
 
   .grid { grid-template-columns: 1fr; gap: 10px; }
+  /* Keep the ad host in flow until AdSense marks the collapsed shell unfilled. */
+  .page .google-auto-placed >
+    ins.adsbygoogle[data-ad-format="auto"][style*="; width: 0px;"][style*="; height: 0px;"]:not([data-ad-status]) {
+    min-inline-size: min-content;
+    min-block-size: min-content;
+  }
+  .page .google-auto-placed >
+    ins.adsbygoogle[data-ad-format="auto"][data-ad-status="unfilled"][style*="; width: 0px;"][style*="; height: 0px;"] {
+    display: none !important;
+  }
   .schedule-card, .quick-link, .content-card { border-radius: 14px; padding: 15px; }
   .quick-link { min-height: 54px; }
   .footer { margin-top: 40px; padding-bottom: 94px; }
