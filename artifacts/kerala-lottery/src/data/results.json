@@ -7,14 +7,17 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-15T09:45:43.088321Z",
-    "summary": "Result for Sthree Sakthi SS-550. 6/10 tiers updated.",
+    "lastUpdated": "2026-12-15T09:50:44.281304Z",
+    "summary": "Result for Sthree Sakthi SS-550. 7/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
         "amount": "₹1,00,00,000",
         "numbers": [
-          "SH 976644"
+          {
+            "ticket": "SH 976644",
+            "district": "Kollam"
+          }
         ]
       },
       {
@@ -38,14 +41,20 @@
         "tier": "2nd Prize",
         "amount": "₹30,00,000",
         "numbers": [
-          "SG 848468"
+          {
+            "ticket": "SG 848468",
+            "district": "Kollam"
+          }
         ]
       },
       {
         "tier": "3rd Prize",
         "amount": "₹5,00,000",
         "numbers": [
-          "SL 389017"
+          {
+            "ticket": "SL 389017",
+            "district": "Kollam"
+          }
         ]
       },
       {
@@ -88,7 +97,25 @@
       {
         "tier": "6th Prize",
         "amount": "₹1,000",
-        "numbers": []
+        "numbers": [
+          "9082",
+          "8599",
+          "8949",
+          "3812",
+          "0285",
+          "9714",
+          "6727",
+          "1448",
+          "2898",
+          "8889",
+          "9689",
+          "6555",
+          "5738",
+          "5390",
+          "0630",
+          "5555",
+          "8055"
+        ]
       },
       {
         "tier": "7th Prize",
