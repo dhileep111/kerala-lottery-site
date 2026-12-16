@@ -7,8 +7,8 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-16T09:45:55.570389Z",
-    "summary": "Result for Dhanalekshmi DL-82. 4/10 tiers updated.",
+    "lastUpdated": "2026-12-16T09:50:49.869952Z",
+    "summary": "Result for Dhanalekshmi DL-82. 6/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
@@ -51,12 +51,39 @@
       {
         "tier": "4th Prize",
         "amount": "₹5,000",
-        "numbers": []
+        "numbers": [
+          "0318",
+          "0499",
+          "0952",
+          "2327",
+          "2492",
+          "3266",
+          "3278",
+          "3890",
+          "4053",
+          "4283",
+          "5079",
+          "6323",
+          "6888",
+          "7117",
+          "7860",
+          "8998",
+          "9164",
+          "9528",
+          "9797"
+        ]
       },
       {
         "tier": "5th Prize",
         "amount": "₹2,000",
-        "numbers": []
+        "numbers": [
+          "2552",
+          "2786",
+          "2939",
+          "5847",
+          "5960",
+          "7473"
+        ]
       },
       {
         "tier": "6th Prize",
