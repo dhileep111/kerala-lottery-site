@@ -7,8 +7,8 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-17T10:01:12.903416Z",
-    "summary": "Result for Karunya Plus KN-654. 5/10 tiers updated.",
+    "lastUpdated": "2026-12-17T10:05:59.327619Z",
+    "summary": "Result for Karunya Plus KN-654. 7/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
@@ -66,12 +66,45 @@
       {
         "tier": "5th Prize",
         "amount": "₹2,000",
-        "numbers": []
+        "numbers": [
+          "2117",
+          "3311",
+          "3880",
+          "6697",
+          "7766",
+          "9656"
+        ]
       },
       {
         "tier": "6th Prize",
         "amount": "₹1,000",
-        "numbers": []
+        "numbers": [
+          "0546",
+          "1306",
+          "1389",
+          "1417",
+          "1480",
+          "1621",
+          "1635",
+          "1810",
+          "2595",
+          "3229",
+          "3511",
+          "4627",
+          "5020",
+          "5099",
+          "5617",
+          "6015",
+          "6207",
+          "6665",
+          "7076",
+          "7384",
+          "9084",
+          "9117",
+          "9269",
+          "9371",
+          "9477"
+        ]
       },
       {
         "tier": "7th Prize",
