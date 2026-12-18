@@ -7,8 +7,8 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-18T09:40:45.783830Z",
-    "summary": "Result for Suvarna Keralam SK-82. 4/10 tiers updated.",
+    "lastUpdated": "2026-12-18T09:46:09.166563Z",
+    "summary": "Result for Suvarna Keralam SK-82. 6/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
@@ -50,12 +50,39 @@
       {
         "tier": "4th Prize",
         "amount": "₹5,000",
-        "numbers": []
+        "numbers": [
+          "0406",
+          "0720",
+          "1145",
+          "2066",
+          "2180",
+          "2725",
+          "3173",
+          "5591",
+          "6023",
+          "6203",
+          "6866",
+          "7570",
+          "7588",
+          "7941",
+          "7965",
+          "7967",
+          "8449",
+          "8555",
+          "8664"
+        ]
       },
       {
         "tier": "5th Prize",
         "amount": "₹2,000",
-        "numbers": []
+        "numbers": [
+          "2646",
+          "3593",
+          "4244",
+          "6728",
+          "7516",
+          "9921"
+        ]
       },
       {
         "tier": "6th Prize",
