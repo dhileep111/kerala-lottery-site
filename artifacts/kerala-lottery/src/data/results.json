@@ -7,8 +7,8 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-19T09:40:47.893568Z",
-    "summary": "Result for Karunya KR-780. 2/10 tiers updated.",
+    "lastUpdated": "2026-12-19T09:45:48.072904Z",
+    "summary": "Result for Karunya KR-780. 4/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
@@ -21,18 +21,32 @@
         "tier": "Consolation Prize",
         "amount": "₹5,000",
         "numbers": [
-          "KR 426339"
+          "KA 426339",
+          "KB 426339",
+          "KC 426339",
+          "KD 426339",
+          "KE 426339",
+          "KF 426339",
+          "KG 426339",
+          "KH 426339",
+          "KJ 426339",
+          "KK 426339",
+          "KL 426339"
         ]
       },
       {
         "tier": "2nd Prize",
         "amount": "₹25,00,000",
-        "numbers": []
+        "numbers": [
+          "KF 390756"
+        ]
       },
       {
         "tier": "3rd Prize",
         "amount": "₹10,00,000",
-        "numbers": []
+        "numbers": [
+          "KJ 642964"
+        ]
       },
       {
         "tier": "4th Prize",
