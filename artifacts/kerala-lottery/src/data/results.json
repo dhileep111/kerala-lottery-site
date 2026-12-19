@@ -7,14 +7,17 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-19T09:45:48.072904Z",
-    "summary": "Result for Karunya KR-780. 4/10 tiers updated.",
+    "lastUpdated": "2026-12-19T09:50:48.875006Z",
+    "summary": "Result for Karunya KR-780. 7/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
         "amount": "₹1,00,00,000",
         "numbers": [
-          "KM 426339"
+          {
+            "ticket": "KM 426339",
+            "district": "Kottayam"
+          }
         ]
       },
       {
@@ -38,30 +41,70 @@
         "tier": "2nd Prize",
         "amount": "₹25,00,000",
         "numbers": [
-          "KF 390756"
+          {
+            "ticket": "KF 390756",
+            "district": "Wayanad"
+          }
         ]
       },
       {
         "tier": "3rd Prize",
         "amount": "₹10,00,000",
         "numbers": [
-          "KJ 642964"
+          {
+            "ticket": "KJ 642964",
+            "district": "Kottayam"
+          }
         ]
       },
       {
         "tier": "4th Prize",
         "amount": "₹5,000",
-        "numbers": []
+        "numbers": [
+          "0203",
+          "0508",
+          "0533",
+          "0538",
+          "1973",
+          "2209",
+          "2343",
+          "2604",
+          "2648",
+          "3411",
+          "4196",
+          "5572",
+          "5783",
+          "6303",
+          "7178",
+          "8012",
+          "8892",
+          "8915",
+          "9243"
+        ]
       },
       {
         "tier": "5th Prize",
         "amount": "₹2,000",
-        "numbers": []
+        "numbers": [
+          "1879",
+          "2462",
+          "3585",
+          "3819",
+          "4821",
+          "8134"
+        ]
       },
       {
         "tier": "6th Prize",
         "amount": "₹1,000",
-        "numbers": []
+        "numbers": [
+          "1590",
+          "4301",
+          "6657",
+          "0780",
+          "2507",
+          "1659"
+        ]
       },
       {
         "tier": "7th Prize",
