@@ -7,14 +7,17 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-20T09:45:49.767638Z",
+    "lastUpdated": "2026-12-20T09:50:42.333622Z",
     "summary": "Result for Samrudhi SM-86. 6/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
         "amount": "₹1,00,00,000",
         "numbers": [
-          "MN 608673"
+          {
+            "ticket": "MN 608673",
+            "district": "Idukki"
+          }
         ]
       },
       {
@@ -38,14 +41,20 @@
         "tier": "2nd Prize",
         "amount": "₹25,00,000",
         "numbers": [
-          "MY 216600"
+          {
+            "ticket": "MY 216600",
+            "district": "Kollam"
+          }
         ]
       },
       {
         "tier": "3rd Prize",
         "amount": "₹5,00,000",
         "numbers": [
-          "MT 501609"
+          {
+            "ticket": "MT 501609",
+            "district": "Kannur"
+          }
         ]
       },
       {
