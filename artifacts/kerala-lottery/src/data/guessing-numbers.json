@@ -4,119 +4,119 @@
       "date": "2026-12-21",
       "displayLabel": "December 21, 2026",
       "boards": {
-        "A": "2",
-        "B": "7",
-        "C": "1"
+        "A": "8",
+        "B": "4",
+        "C": "9"
       },
       "numbers": [
         {
           "digits": 1,
           "label": "A Board",
-          "value": "2",
+          "value": "8",
           "type": "board"
         },
         {
           "digits": 1,
           "label": "B Board",
-          "value": "7",
+          "value": "4",
           "type": "board"
         },
         {
           "digits": 1,
           "label": "C Board",
-          "value": "1",
+          "value": "9",
           "type": "board"
         },
         {
           "digits": 2,
           "label": "AB Combo",
-          "value": "27",
+          "value": "84",
           "type": "combo"
         },
         {
           "digits": 2,
           "label": "BC Combo",
-          "value": "71",
+          "value": "49",
           "type": "combo"
         },
         {
           "digits": 2,
           "label": "CA Combo",
-          "value": "12",
+          "value": "98",
           "type": "combo"
         },
         {
           "digits": 3,
           "label": "ABC Three Digit",
-          "value": "271",
+          "value": "849",
           "type": "triple"
         },
         {
           "digits": 3,
           "label": "BCA Three Digit",
-          "value": "712",
+          "value": "498",
           "type": "triple"
         },
         {
           "digits": 3,
           "label": "CAB Three Digit",
-          "value": "127",
+          "value": "984",
           "type": "triple"
         },
         {
           "digits": 4,
           "label": "Hot Pick",
-          "value": "2271",
+          "value": "8849",
           "type": "four",
           "hot": true
         },
         {
           "digits": 4,
           "label": "Mirror Pick",
-          "value": "7712",
+          "value": "4498",
           "type": "four"
         },
         {
           "digits": 4,
           "label": "Pattern Pick",
-          "value": "1127",
+          "value": "9984",
           "type": "four"
         },
         {
           "digits": 4,
           "label": "Lucky Combo",
-          "value": "2712",
+          "value": "8498",
           "type": "four",
           "hot": true
         },
         {
           "digits": 4,
           "label": "Reverse Pick",
-          "value": "1721",
+          "value": "9489",
           "type": "four"
         },
         {
           "digits": 4,
           "label": "Sequential",
-          "value": "1712",
+          "value": "9498",
           "type": "four"
         },
         {
           "digits": 4,
           "label": "Zero Start",
-          "value": "0271",
+          "value": "0849",
           "type": "four"
         },
         {
           "digits": 4,
           "label": "Double AB",
-          "value": "2727",
+          "value": "8484",
           "type": "four"
         },
         {
           "digits": 4,
           "label": "Double BC",
-          "value": "7171",
+          "value": "4949",
           "type": "four"
         }
       ]
