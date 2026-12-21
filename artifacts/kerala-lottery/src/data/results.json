@@ -7,14 +7,17 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-21T09:45:49.879102Z",
-    "summary": "Result for Bhagyathara BT-85. 6/10 tiers updated.",
+    "lastUpdated": "2026-12-21T09:50:50.461783Z",
+    "summary": "Result for Bhagyathara BT-85. 7/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
         "amount": "₹1,00,00,000",
         "numbers": [
-          "BJ 834015"
+          {
+            "ticket": "BJ 834015",
+            "district": "Palakkad"
+          }
         ]
       },
       {
@@ -38,14 +41,20 @@
         "tier": "2nd Prize",
         "amount": "₹30,00,000",
         "numbers": [
-          "BM 705057"
+          {
+            "ticket": "BM 705057",
+            "district": "Thiruvananthapuram"
+          }
         ]
       },
       {
         "tier": "3rd Prize",
         "amount": "₹5,00,000",
         "numbers": [
-          "BG 819853"
+          {
+            "ticket": "BG 819853",
+            "district": "Ernakulam"
+          }
         ]
       },
       {
@@ -88,7 +97,26 @@
       {
         "tier": "6th Prize",
         "amount": "₹1,000",
-        "numbers": []
+        "numbers": [
+          "7583",
+          "1910",
+          "5131",
+          "5648",
+          "5197",
+          "8785",
+          "8191",
+          "6391",
+          "4426",
+          "6919",
+          "2977",
+          "6955",
+          "3803",
+          "2205",
+          "3730",
+          "5905",
+          "4055",
+          "2968"
+        ]
       },
       {
         "tier": "7th Prize",
