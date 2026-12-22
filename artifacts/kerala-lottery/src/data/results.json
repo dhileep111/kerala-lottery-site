@@ -7,8 +7,8 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-22T09:40:50.415145Z",
-    "summary": "Result for Sthree Sakthi SS-551. 4/10 tiers updated.",
+    "lastUpdated": "2026-12-22T09:45:52.171870Z",
+    "summary": "Result for Sthree Sakthi SS-551. 6/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
@@ -51,12 +51,39 @@
       {
         "tier": "4th Prize",
         "amount": "₹5,000",
-        "numbers": []
+        "numbers": [
+          "0411",
+          "1096",
+          "2516",
+          "2971",
+          "3024",
+          "3149",
+          "3165",
+          "4001",
+          "5170",
+          "5517",
+          "6456",
+          "6722",
+          "6967",
+          "7167",
+          "7212",
+          "8034",
+          "8555",
+          "9066",
+          "9882"
+        ]
       },
       {
         "tier": "5th Prize",
         "amount": "₹2,000",
-        "numbers": []
+        "numbers": [
+          "1466",
+          "3464",
+          "5016",
+          "7933",
+          "8410",
+          "9965"
+        ]
       },
       {
         "tier": "6th Prize",
