@@ -7,14 +7,17 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-23T09:45:49.107093Z",
-    "summary": "Result for Dhanalekshmi DL-83. 5/10 tiers updated.",
+    "lastUpdated": "2026-12-23T09:50:49.474213Z",
+    "summary": "Result for Dhanalekshmi DL-83. 7/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
         "amount": "₹1,00,00,000",
         "numbers": [
-          "DF 391366"
+          {
+            "ticket": "DF 391366",
+            "district": "Ernakulam"
+          }
         ]
       },
       {
@@ -38,14 +41,20 @@
         "tier": "2nd Prize",
         "amount": "₹30,00,000",
         "numbers": [
-          "DM 947977"
+          {
+            "ticket": "DM 947977",
+            "district": "Kozhikode"
+          }
         ]
       },
       {
         "tier": "3rd Prize",
         "amount": "₹5,00,000",
         "numbers": [
-          "DE 462317"
+          {
+            "ticket": "DE 462317",
+            "district": "Thiruvananthapuram"
+          }
         ]
       },
       {
@@ -53,34 +62,55 @@
         "amount": "₹5,000",
         "numbers": [
           "0303",
-          "4926",
-          "4508",
-          "7948",
-          "9284",
+          "1696",
           "1859",
-          "3824",
-          "7607",
-          "9336",
-          "6228",
-          "5219",
-          "9213",
-          "8680",
-          "8331",
           "2774",
-          "9450",
+          "3824",
+          "4508",
+          "4926",
+          "5219",
+          "6228",
           "6379",
+          "7607",
+          "7948",
+          "8331",
+          "8680",
+          "9213",
+          "9284",
+          "9336",
+          "9450",
           "9570"
         ]
       },
       {
         "tier": "5th Prize",
         "amount": "₹2,000",
-        "numbers": []
+        "numbers": [
+          "0464",
+          "3053",
+          "4170",
+          "5801",
+          "7023",
+          "8073"
+        ]
       },
       {
         "tier": "6th Prize",
         "amount": "₹1,000",
-        "numbers": []
+        "numbers": [
+          "6662",
+          "5771",
+          "5207",
+          "6233",
+          "6841",
+          "4257",
+          "9479",
+          "4509",
+          "2706",
+          "3518",
+          "5156",
+          "2882"
+        ]
       },
       {
         "tier": "7th Prize",
