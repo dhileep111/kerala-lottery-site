@@ -7,14 +7,17 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-24T09:45:50.968759Z",
+    "lastUpdated": "2026-12-24T09:50:50.185951Z",
     "summary": "Result for Karunya Plus KN-655. 6/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
         "amount": "₹1,00,00,000",
         "numbers": [
-          "PE 355130"
+          {
+            "ticket": "PE 355130",
+            "district": "Palakkad"
+          }
         ]
       },
       {
@@ -38,14 +41,20 @@
         "tier": "2nd Prize",
         "amount": "₹30,00,000",
         "numbers": [
-          "PM 615509"
+          {
+            "ticket": "PM 615509",
+            "district": "Ernakulam"
+          }
         ]
       },
       {
         "tier": "3rd Prize",
         "amount": "₹5,00,000",
         "numbers": [
-          "PK 796677"
+          {
+            "ticket": "PK 796677",
+            "district": "Kasaragod"
+          }
         ]
       },
       {
