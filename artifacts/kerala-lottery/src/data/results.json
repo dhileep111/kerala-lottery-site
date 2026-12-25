@@ -7,8 +7,8 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-25T09:40:59.017182Z",
-    "summary": "Result for Suvarna Keralam SK-83. 2/10 tiers updated.",
+    "lastUpdated": "2026-12-25T09:45:53.063013Z",
+    "summary": "Result for Suvarna Keralam SK-83. 6/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
@@ -25,39 +25,65 @@
           "RC 890156",
           "RD 890156",
           "RE 890156",
+          "RF 890156",
           "RG 890156",
+          "RH 890156",
           "RJ 890156",
           "RK 890156",
           "RL 890156",
-          "RM 890156",
-          "RN 890156",
-          "RT 890156",
-          "RU 890156",
-          "RW 890156",
-          "RX 890156",
-          "RY 890156",
-          "RZ 890156"
+          "RM 890156"
         ]
       },
       {
         "tier": "2nd Prize",
         "amount": "₹30,00,000",
-        "numbers": []
+        "numbers": [
+          "RC 744673"
+        ]
       },
       {
         "tier": "3rd Prize",
         "amount": "₹5,00,000",
-        "numbers": []
+        "numbers": [
+          "RA 700752"
+        ]
       },
       {
         "tier": "4th Prize",
         "amount": "₹5,000",
-        "numbers": []
+        "numbers": [
+          "0264",
+          "2691",
+          "3017",
+          "3060",
+          "3622",
+          "4085",
+          "4614",
+          "4646",
+          "5135",
+          "5311",
+          "5808",
+          "6151",
+          "8552",
+          "8832",
+          "9140",
+          "9342",
+          "9412",
+          "9542",
+          "9971"
+        ]
       },
       {
         "tier": "5th Prize",
         "amount": "₹2,000",
-        "numbers": []
+        "numbers": [
+          "1022",
+          "1639",
+          "7148",
+          "9051",
+          "9830",
+          "9867"
+        ]
       },
       {
         "tier": "6th Prize",
