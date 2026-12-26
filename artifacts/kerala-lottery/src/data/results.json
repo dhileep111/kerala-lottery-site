@@ -7,8 +7,8 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-26T09:40:51.783047Z",
-    "summary": "Result for Karunya KR-781. 4/10 tiers updated.",
+    "lastUpdated": "2026-12-26T09:45:48.545234Z",
+    "summary": "Result for Karunya KR-781. 6/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
@@ -51,12 +51,39 @@
       {
         "tier": "4th Prize",
         "amount": "₹5,000",
-        "numbers": []
+        "numbers": [
+          "0059",
+          "0102",
+          "0732",
+          "2255",
+          "4014",
+          "4088",
+          "4113",
+          "5108",
+          "5456",
+          "6097",
+          "6664",
+          "7420",
+          "8014",
+          "8365",
+          "8620",
+          "9167",
+          "9302",
+          "9344",
+          "9864"
+        ]
       },
       {
         "tier": "5th Prize",
         "amount": "₹2,000",
-        "numbers": []
+        "numbers": [
+          "0801",
+          "1335",
+          "5060",
+          "5111",
+          "6113",
+          "8564"
+        ]
       },
       {
         "tier": "6th Prize",
