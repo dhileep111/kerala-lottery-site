@@ -7,8 +7,8 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-27T09:40:48.266086Z",
-    "summary": "Result for Samrudhi SM-87. 3/10 tiers updated.",
+    "lastUpdated": "2026-12-27T09:46:07.123195Z",
+    "summary": "Result for Samrudhi SM-87. 6/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
@@ -44,17 +44,46 @@
       {
         "tier": "3rd Prize",
         "amount": "₹5,00,000",
-        "numbers": []
+        "numbers": [
+          "MK 767005"
+        ]
       },
       {
         "tier": "4th Prize",
         "amount": "₹5,000",
-        "numbers": []
+        "numbers": [
+          "0098",
+          "1232",
+          "1631",
+          "2232",
+          "2319",
+          "2410",
+          "3243",
+          "3444",
+          "4189",
+          "5011",
+          "5327",
+          "5448",
+          "5685",
+          "5822",
+          "7466",
+          "7792",
+          "8326",
+          "9921",
+          "9950"
+        ]
       },
       {
         "tier": "5th Prize",
         "amount": "₹2,000",
-        "numbers": []
+        "numbers": [
+          "0305",
+          "2820",
+          "4585",
+          "6726",
+          "7516",
+          "8531"
+        ]
       },
       {
         "tier": "6th Prize",
