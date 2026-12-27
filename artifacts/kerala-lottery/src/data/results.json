@@ -7,14 +7,17 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-27T09:46:07.123195Z",
-    "summary": "Result for Samrudhi SM-87. 6/10 tiers updated.",
+    "lastUpdated": "2026-12-27T09:50:48.569696Z",
+    "summary": "Result for Samrudhi SM-87. 7/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
         "amount": "₹1,00,00,000",
         "numbers": [
-          "MD 686107"
+          {
+            "ticket": "MD 686107",
+            "district": "Thiruvananthapuram"
+          }
         ]
       },
       {
@@ -38,14 +41,20 @@
         "tier": "2nd Prize",
         "amount": "₹25,00,000",
         "numbers": [
-          "MH 868641"
+          {
+            "ticket": "MH 868641",
+            "district": "Ernakulam"
+          }
         ]
       },
       {
         "tier": "3rd Prize",
         "amount": "₹5,00,000",
         "numbers": [
-          "MK 767005"
+          {
+            "ticket": "MK 767005",
+            "district": "Kannur"
+          }
         ]
       },
       {
@@ -88,7 +97,14 @@
       {
         "tier": "6th Prize",
         "amount": "₹1,000",
-        "numbers": []
+        "numbers": [
+          "1501",
+          "1479",
+          "8739",
+          "4213",
+          "0572",
+          "7365"
+        ]
       },
       {
         "tier": "7th Prize",
