@@ -7,14 +7,17 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-28T09:45:50.070689Z",
+    "lastUpdated": "2026-12-28T09:50:46.705218Z",
     "summary": "Result for Bhagyathara BT-86. 6/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
         "amount": "₹1,00,00,000",
         "numbers": [
-          "BY 399941"
+          {
+            "ticket": "BY 399941",
+            "district": "Thiruvananthapuram"
+          }
         ]
       },
       {
@@ -38,14 +41,20 @@
         "tier": "2nd Prize",
         "amount": "₹30,00,000",
         "numbers": [
-          "BW 639563"
+          {
+            "ticket": "BW 639563",
+            "district": "Kottayam"
+          }
         ]
       },
       {
         "tier": "3rd Prize",
         "amount": "₹5,00,000",
         "numbers": [
-          "BW 436037"
+          {
+            "ticket": "BW 436037",
+            "district": "Kollam"
+          }
         ]
       },
       {
