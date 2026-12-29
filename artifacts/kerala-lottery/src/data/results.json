@@ -7,8 +7,8 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-29T09:40:46.942849Z",
-    "summary": "Result for Sthree Sakthi SS-552. 4/10 tiers updated.",
+    "lastUpdated": "2026-12-29T09:45:58.514584Z",
+    "summary": "Result for Sthree Sakthi SS-552. 6/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
@@ -21,7 +21,17 @@
         "tier": "Consolation Prize",
         "amount": "₹5,000",
         "numbers": [
-          "SS 307296"
+          "SA 307296",
+          "SB 307296",
+          "SC 307296",
+          "SD 307296",
+          "SE 307296",
+          "SF 307296",
+          "SG 307296",
+          "SH 307296",
+          "SJ 307296",
+          "SK 307296",
+          "SL 307296"
         ]
       },
       {
@@ -41,12 +51,39 @@
       {
         "tier": "4th Prize",
         "amount": "₹5,000",
-        "numbers": []
+        "numbers": [
+          "0169",
+          "0621",
+          "2031",
+          "2393",
+          "2653",
+          "2991",
+          "3939",
+          "4898",
+          "4934",
+          "5097",
+          "6414",
+          "6773",
+          "7414",
+          "7859",
+          "8039",
+          "9158",
+          "9309",
+          "9354",
+          "9510"
+        ]
       },
       {
         "tier": "5th Prize",
         "amount": "₹2,000",
-        "numbers": []
+        "numbers": [
+          "1074",
+          "2341",
+          "3665",
+          "5706",
+          "6445",
+          "7410"
+        ]
       },
       {
         "tier": "6th Prize",
