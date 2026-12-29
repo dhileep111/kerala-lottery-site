@@ -7,17 +7,14 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-29T09:50:50.996878Z",
+    "lastUpdated": "2026-12-29T09:56:18.303983Z",
     "summary": "Result for Sthree Sakthi SS-552. 7/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
         "amount": "₹1,00,00,000",
         "numbers": [
-          {
-            "ticket": "SM 307296",
-            "district": "Thrissur"
-          }
+          "SM 307296"
         ]
       },
       {
@@ -41,20 +38,14 @@
         "tier": "2nd Prize",
         "amount": "₹30,00,000",
         "numbers": [
-          {
-            "ticket": "SK 659938",
-            "district": "Kasaragod"
-          }
+          "SK 659938"
         ]
       },
       {
         "tier": "3rd Prize",
         "amount": "₹5,00,000",
         "numbers": [
-          {
-            "ticket": "SC 795453",
-            "district": "Thrissur"
-          }
+          "SC 795453"
         ]
       },
       {
@@ -103,7 +94,19 @@
           "9052",
           "3991",
           "8700",
-          "3463"
+          "3463",
+          "3718",
+          "9816",
+          "1648",
+          "0108",
+          "1545",
+          "9176",
+          "5732",
+          "5324",
+          "0510",
+          "4211",
+          "5354",
+          "2503"
         ]
       },
       {
