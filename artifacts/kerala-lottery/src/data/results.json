@@ -1,5 +1,93 @@
 [
   {
+    "lotterySlug": "dhanalekshmi",
+    "drawCode": "DL-84",
+    "drawDate": "2026-12-30",
+    "displayDate": "December 30, 2026",
+    "status": "live",
+    "sourceName": "ET auto scraper",
+    "sourceUrl": "https://statelottery.kerala.gov.in/",
+    "lastUpdated": "2026-12-30T09:45:49.012222Z",
+    "summary": "Result for Dhanalekshmi DL-84. 5/10 tiers updated.",
+    "prizes": [
+      {
+        "tier": "1st Prize",
+        "amount": "₹1,00,00,000",
+        "numbers": [
+          "DT 275799"
+        ]
+      },
+      {
+        "tier": "Consolation Prize",
+        "amount": "₹5,000",
+        "numbers": [
+          "DN 275799",
+          "DO 275799",
+          "DP 275799",
+          "DR 275799",
+          "DS 275799",
+          "DU 275799",
+          "DV 275799",
+          "DW 275799",
+          "DX 275799",
+          "DY 275799",
+          "DZ 275799"
+        ]
+      },
+      {
+        "tier": "2nd Prize",
+        "amount": "₹30,00,000",
+        "numbers": [
+          "DS 696038"
+        ]
+      },
+      {
+        "tier": "3rd Prize",
+        "amount": "₹5,00,000",
+        "numbers": [
+          "DV 312847"
+        ]
+      },
+      {
+        "tier": "4th Prize",
+        "amount": "₹5,000",
+        "numbers": [
+          "5002",
+          "3139",
+          "9171",
+          "3305",
+          "3947",
+          "5147"
+        ]
+      },
+      {
+        "tier": "5th Prize",
+        "amount": "₹2,000",
+        "numbers": []
+      },
+      {
+        "tier": "6th Prize",
+        "amount": "₹1,000",
+        "numbers": []
+      },
+      {
+        "tier": "7th Prize",
+        "amount": "₹500",
+        "numbers": []
+      },
+      {
+        "tier": "8th Prize",
+        "amount": "₹200",
+        "numbers": []
+      },
+      {
+        "tier": "9th Prize",
+        "amount": "₹100",
+        "numbers": []
+      }
+    ]
+  },
+  {
     "lotterySlug": "sthree-sakthi",
     "drawCode": "SS-552",
     "drawDate": "2026-12-29",
