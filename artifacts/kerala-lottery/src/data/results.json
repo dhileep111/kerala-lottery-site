@@ -7,8 +7,8 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-30T09:45:49.012222Z",
-    "summary": "Result for Dhanalekshmi DL-84. 5/10 tiers updated.",
+    "lastUpdated": "2026-12-30T09:50:49.441073Z",
+    "summary": "Result for Dhanalekshmi DL-84. 6/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
@@ -52,18 +52,38 @@
         "tier": "4th Prize",
         "amount": "₹5,000",
         "numbers": [
-          "5002",
+          "0674",
+          "1057",
+          "2489",
           "3139",
-          "9171",
           "3305",
+          "3356",
+          "3687",
           "3947",
-          "5147"
+          "4156",
+          "5002",
+          "5147",
+          "5414",
+          "6533",
+          "7668",
+          "8064",
+          "8659",
+          "9049",
+          "9171",
+          "9563"
         ]
       },
       {
         "tier": "5th Prize",
         "amount": "₹2,000",
-        "numbers": []
+        "numbers": [
+          "0652",
+          "2011",
+          "3349",
+          "5618",
+          "7428",
+          "9260"
+        ]
       },
       {
         "tier": "6th Prize",
