@@ -7,8 +7,8 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2026-12-31T09:40:55.292057Z",
-    "summary": "Result for Karunya Plus KN-656. 4/10 tiers updated.",
+    "lastUpdated": "2026-12-31T09:50:50.568670Z",
+    "summary": "Result for Karunya Plus KN-656. 6/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
@@ -51,12 +51,39 @@
       {
         "tier": "4th Prize",
         "amount": "₹5,000",
-        "numbers": []
+        "numbers": [
+          "1227",
+          "1775",
+          "1858",
+          "1959",
+          "2496",
+          "3047",
+          "3502",
+          "4043",
+          "4835",
+          "5514",
+          "5527",
+          "5727",
+          "5841",
+          "6034",
+          "7104",
+          "8245",
+          "8307",
+          "8766",
+          "9014"
+        ]
       },
       {
         "tier": "5th Prize",
         "amount": "₹2,000",
-        "numbers": []
+        "numbers": [
+          "0331",
+          "0734",
+          "1696",
+          "3193",
+          "3415",
+          "6340"
+        ]
       },
       {
         "tier": "6th Prize",
