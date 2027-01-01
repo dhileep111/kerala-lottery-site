@@ -7,8 +7,8 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2027-01-01T09:41:00.963381Z",
-    "summary": "Result for Suvarna Keralam SK-84. 4/10 tiers updated.",
+    "lastUpdated": "2027-01-01T09:45:47.030469Z",
+    "summary": "Result for Suvarna Keralam SK-84. 6/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
@@ -50,12 +50,38 @@
       {
         "tier": "4th Prize",
         "amount": "₹5,000",
-        "numbers": []
+        "numbers": [
+          "0422",
+          "0590",
+          "1572",
+          "2067",
+          "2965",
+          "2999",
+          "4040",
+          "5701",
+          "6467",
+          "6505",
+          "7069",
+          "7308",
+          "8276",
+          "8277",
+          "8433",
+          "9142",
+          "9374",
+          "9646"
+        ]
       },
       {
         "tier": "5th Prize",
         "amount": "₹2,000",
-        "numbers": []
+        "numbers": [
+          "1445",
+          "2382",
+          "3259",
+          "3671",
+          "6975",
+          "7374"
+        ]
       },
       {
         "tier": "6th Prize",
