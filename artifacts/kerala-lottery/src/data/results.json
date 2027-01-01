@@ -7,14 +7,17 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2027-01-01T09:45:47.030469Z",
-    "summary": "Result for Suvarna Keralam SK-84. 6/10 tiers updated.",
+    "lastUpdated": "2027-01-01T09:50:46.823648Z",
+    "summary": "Result for Suvarna Keralam SK-84. 7/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
         "amount": "₹1,00,00,000",
         "numbers": [
-          "RU 863872"
+          {
+            "ticket": "RU 863872",
+            "district": "Malappuram"
+          }
         ]
       },
       {
@@ -37,14 +40,20 @@
         "tier": "2nd Prize",
         "amount": "₹30,00,000",
         "numbers": [
-          "RS 360191"
+          {
+            "ticket": "RS 360191",
+            "district": "Palakkad"
+          }
         ]
       },
       {
         "tier": "3rd Prize",
         "amount": "₹5,00,000",
         "numbers": [
-          "RZ 896151"
+          {
+            "ticket": "RZ 896151",
+            "district": "Kozhikode"
+          }
         ]
       },
       {
@@ -86,7 +95,20 @@
       {
         "tier": "6th Prize",
         "amount": "₹1,000",
-        "numbers": []
+        "numbers": [
+          "8129",
+          "6122",
+          "9529",
+          "9631",
+          "4741",
+          "4424",
+          "2415",
+          "9925",
+          "4220",
+          "3520",
+          "6024",
+          "3317"
+        ]
       },
       {
         "tier": "7th Prize",
