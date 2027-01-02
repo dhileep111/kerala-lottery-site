@@ -7,14 +7,17 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2027-01-02T09:45:43.259748Z",
+    "lastUpdated": "2027-01-02T09:50:59.535610Z",
     "summary": "Result for Karunya KR-782. 6/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
         "amount": "₹1,00,00,000",
         "numbers": [
-          "KM 680959"
+          {
+            "ticket": "KM 680959",
+            "district": "Palakkad"
+          }
         ]
       },
       {
@@ -38,14 +41,20 @@
         "tier": "2nd Prize",
         "amount": "₹25,00,000",
         "numbers": [
-          "KF 259867"
+          {
+            "ticket": "KF 259867",
+            "district": "Kollam"
+          }
         ]
       },
       {
         "tier": "3rd Prize",
         "amount": "₹10,00,000",
         "numbers": [
-          "KK 856735"
+          {
+            "ticket": "KK 856735",
+            "district": "Kottayam"
+          }
         ]
       },
       {
