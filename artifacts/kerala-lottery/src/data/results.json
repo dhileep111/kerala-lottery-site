@@ -7,8 +7,8 @@
     "status": "live",
     "sourceName": "ET auto scraper",
     "sourceUrl": "https://statelottery.kerala.gov.in/",
-    "lastUpdated": "2027-01-02T09:41:00.592612Z",
-    "summary": "Result for Karunya KR-782. 4/10 tiers updated.",
+    "lastUpdated": "2027-01-02T09:45:43.259748Z",
+    "summary": "Result for Karunya KR-782. 6/10 tiers updated.",
     "prizes": [
       {
         "tier": "1st Prize",
@@ -51,12 +51,39 @@
       {
         "tier": "4th Prize",
         "amount": "₹5,000",
-        "numbers": []
+        "numbers": [
+          "0150",
+          "0400",
+          "1271",
+          "3960",
+          "4254",
+          "4586",
+          "4658",
+          "4671",
+          "5510",
+          "5738",
+          "6578",
+          "7149",
+          "7189",
+          "7546",
+          "8103",
+          "8651",
+          "9538",
+          "9600",
+          "9949"
+        ]
       },
       {
         "tier": "5th Prize",
         "amount": "₹2,000",
-        "numbers": []
+        "numbers": [
+          "0668",
+          "3317",
+          "6583",
+          "6847",
+          "7241",
+          "8471"
+        ]
       },
       {
         "tier": "6th Prize",
